@@ -454,7 +454,7 @@ body.large-text .nav-en{font-size:11.5px}
   line-height:1;
   box-shadow:0 3px 8px rgba(232,117,22,.20);
 }
-.syllabus-click-guide .click-icon::before{content:'CLICK';}
+.syllabus-click-guide .click-icon::before{content:'SYLLABUS EXAMPLE';}
 .syllabus-click-guide .click-icon::after{
   content:'';
   position:absolute;
@@ -605,6 +605,172 @@ body.large-text .nav-en{font-size:11.5px}
   .nav{grid-template-columns:1fr!important}
 }
 </style>
+
+<style>
+/* v23: widen TOC so long section titles remain fully readable */
+@media(min-width:1081px){
+  .layout{grid-template-columns:286px minmax(0,1fr)!important;}
+  .sidebar{padding:17px!important;}
+  .nav a{grid-template-columns:32px minmax(0,1fr)!important;padding:11px 11px!important;}
+  .nav a > span:last-child{min-width:0!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;}
+  .nav-en{white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;}
+}
+</style>
+
+<style>
+.syllabus-accent{display:inline-block;padding:2px 7px;border-radius:999px;background:#fff1e8;color:#c95818;font-size:.82em;font-weight:800;letter-spacing:.035em;line-height:1.25;vertical-align:.08em;white-space:nowrap;}
+.toc .syllabus-accent,.sidebar .syllabus-accent,.side-nav .syllabus-accent{padding:1px 6px;font-size:.78em;}
+</style>
+
+<style>
+/* v25: make Syllabus Example the primary cue and Click the secondary action */
+.click-cue, .click-guide, .syllabus-click-guide { position:relative; }
+.syllabus-example-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#fff3ec;color:#d85a2e;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.syllabus-example-action{display:inline-flex;align-items:center;gap:6px;color:#8a6a5f;font-size:12px;font-weight:800;margin-top:6px}
+.syllabus-example-action:after{content:'↓';font-size:16px;color:#d85a2e;line-height:1}
+</style>
+
+<style>
+/* v26: rebuilt Syllabus Example guidance card */
+.syllabus-click-guide-v26{
+  display:grid!important;
+  grid-template-columns:132px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:20px!important;
+  margin:34px 0 30px!important;
+  padding:20px 22px!important;
+  border:1px solid #d7e3e7!important;
+  border-left:0!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 5px 16px rgba(16,54,79,.07)!important;
+  color:#294d60!important;
+}
+.syllabus-click-guide-v26 .click-icon{display:none!important}
+.syllabus-guide-label{
+  min-width:0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:#fff2e8;
+  color:#d85a2e;
+  font-size:13px;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-align:center;
+}
+.syllabus-guide-copy{min-width:0}
+.syllabus-guide-primary{
+  color:#143f58;
+  font-size:17px;
+  line-height:1.5;
+  font-weight:850;
+  margin-bottom:6px;
+  word-break:keep-all;
+}
+.syllabus-guide-secondary{
+  color:#607986;
+  font-size:13.5px;
+  line-height:1.6;
+  font-weight:500;
+  word-break:keep-all;
+}
+.syllabus-guide-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:88px;
+  padding:10px 13px;
+  border-radius:999px;
+  background:#e87516;
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+.syllabus-guide-action span{font-size:17px;line-height:1}
+@media(max-width:820px){
+  .syllabus-click-guide-v26{grid-template-columns:112px minmax(0,1fr)!important;gap:15px!important;padding:18px!important}
+  .syllabus-guide-action{grid-column:2;justify-self:start;margin-top:-3px}
+  .syllabus-guide-primary{font-size:16px}
+}
+@media(max-width:560px){
+  .syllabus-click-guide-v26{grid-template-columns:1fr!important;gap:12px!important;margin:28px 0 24px!important}
+  .syllabus-guide-label{justify-self:start;min-width:118px}
+  .syllabus-guide-action{grid-column:1;justify-self:start;margin-top:0}
+  .syllabus-guide-primary{font-size:15.5px;line-height:1.55}
+  .syllabus-guide-secondary{font-size:13px}
+}
+</style>
+
+<style>
+/* v27: syllabus cue rebuilt - label + downward arrow, no CLICK control */
+.syllabus-click-guide-v26{
+  display:grid!important;
+  grid-template-columns:150px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:22px!important;
+  margin:34px 0 28px!important;
+  padding:20px 22px!important;
+  border:1px solid #dce5e9!important;
+  border-left:5px solid #e87516!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(16,54,79,.05)!important;
+}
+.syllabus-guide-label{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:58px!important;
+  padding:10px 34px 10px 14px!important;
+  border-radius:9px!important;
+  background:#fff5e9!important;
+  color:#c45d0b!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  letter-spacing:.045em!important;
+  text-align:left!important;
+  white-space:normal!important;
+}
+.syllabus-guide-label::after{
+  content:''!important;
+  position:absolute!important;
+  right:14px!important;
+  top:50%!important;
+  width:12px!important;
+  height:12px!important;
+  border-right:3px solid #e87516!important;
+  border-bottom:3px solid #e87516!important;
+  transform:translateY(-65%) rotate(45deg)!important;
+}
+.syllabus-guide-copy{min-width:0!important;}
+.syllabus-guide-primary{
+  color:#173f59!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  margin:0 0 5px!important;
+}
+.syllabus-guide-secondary{
+  color:#617985!important;
+  font-size:13.5px!important;
+  font-weight:500!important;
+  line-height:1.55!important;
+  margin:0!important;
+}
+.syllabus-guide-action{display:none!important;}
+@media(max-width:700px){
+  .syllabus-click-guide-v26{grid-template-columns:1fr!important;gap:13px!important;padding:17px!important;margin:28px 0 23px!important;}
+  .syllabus-guide-label{justify-content:flex-start!important;width:max-content!important;max-width:100%!important;min-height:48px!important;padding:9px 38px 9px 13px!important;}
+  .syllabus-guide-primary{font-size:15px!important;}
+  .syllabus-guide-secondary{font-size:13px!important;}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -622,7 +788,7 @@ body.large-text .nav-en{font-size:11.5px}
 <div class="side-label">CONTENTS</div>
 <nav class="nav">
 <a class="active" href="#intro"><span class="nav-num">01</span><span>도입<span class="nav-en">Introduction</span></span></a>
-<a href="#frameworks"><span class="nav-num">02</span><span>AI 활용 프레임워크<span class="nav-en">AI Use Frameworks</span></span></a>
+<a href="#frameworks"><span class="nav-num">02</span><span>프레임워크 별 <span class="syllabus-accent">SYLLABUS</span> 문구<span class="nav-en"><span class="syllabus-accent">SYLLABUS</span> Language by Framework</span></span></a>
 <a class="nav-sub" href="#aias">2.1 AIAS</a><a class="nav-sub" href="#ucl">2.2 UCL</a><a class="nav-sub" href="#monash">2.3 Monash</a><a class="nav-sub" href="#sydney">2.4 University of Sydney</a>
 <a href="#policy"><span class="nav-num">03</span><span>과목별 AI 정책 설계<span class="nav-en">Designing Course AI Policies</span></span></a>
 <a href="#expectations"><span class="nav-num">04</span><span>AI 활용 기준 구체화<span class="nav-en">Clarifying AI Use Expectations</span></span></a>
@@ -642,7 +808,7 @@ body.large-text .nav-en{font-size:11.5px}
 <p class="lead">본 가이드에서는 교수자가 AI 활용기준을 설계할 때 참고할 수 있는 대표적인 AI 활용 프레임워크와 과목별 AI 정책 설계 요소, AI 활용 공개·기록 및 책임 있는 활용을 위한 핵심 기준을 간략하고 실무적으로 정리하였습니다. 교수자는 필요한 내용을 선택하여 과목과 평가의 특성에 맞게 자유롭게 수정·활용할 수 있습니다.</p>
 </section>
 <section class="section" id="frameworks">
-<div class="section-head"><div class="section-num">02 /</div><div><h2>프레임워크 비교</h2><div class="section-en">Framework Comparison</div></div></div>
+<div class="section-head"><div class="section-num">02 /</div><div><h2>프레임워크 별 <span class="syllabus-accent">SYLLABUS</span> 문구</h2><div class="section-en"><span class="syllabus-accent">SYLLABUS</span> Language by Framework</div></div></div>
 <p class="lead">아래 프레임워크는 AI 사용량의 많고 적음을 순서대로 평가하는 척도가 아닙니다. 각 프레임워크는 학습목표와 평가목적에 따라 AI가 어떤 역할을 해야 하는지 설계하고, 그 조건을 학생에게 명확하게 전달하기 위한 서로 다른 접근을 제공합니다. 따라서 프레임워크를 선택할 때에는 AI 활용 범위와 함께 학생의 독립적 사고, 투명한 활용, 결과에 대한 책임을 어떻게 확보할지도 함께 고려하는 것이 중요합니다.</p>
 <p class="lead"><strong>네 프레임워크는 AI 활용을 서로 다른 관점에서 설계하고 안내합니다.</strong> AIAS는 AI의 역할을 단계(Level)로 구체화하고, UCL은 평가별 AI 활용 범위를 Category로 간단히 구분합니다. Monash University는 개별 평가에 맞는 AI 활용 안내문(Statement)을 설계하는 데 초점을 두며, University of Sydney는 Secure/Open Assessment라는 두 경로를 통해 평가와 교육과정 차원에서 AI 활용을 설계합니다. 교수자는 하나의 프레임워크를 그대로 적용할 수도 있지만, 과목과 평가의 학습목표 및 운영 특성에 따라 각 접근의 필요한 요소를 참고하여 AI 활용기준과 학생 안내방식을 구체화할 수 있습니다.</p>
 <div class="table-wrap wide-table landscape-table framework-comparison-table"><table><thead><tr><th>비교 항목</th><th>AIAS</th><th>UCL</th><th>Monash</th><th>University of Sydney</th></tr></thead><tbody>
@@ -668,8 +834,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">Level 5<br/>AI Exploration</td><td>AI 활용방식 탐구</td><td>AI를 창의적으로 활용하여 새로운 접근·통찰·해결책을 탐색하는 과정 자체가 학습목표에 포함되는 평가</td></tr>
 </tbody></table></div>
 <div class="caption">※ AIAS는 단순한 “AI 허용량” 척도가 아니라 평가설계 프레임워크입니다. Level 선택은 학습성과, 과제 구조, 요구 evidence 및 평가기준과 함께 검토하는 것이 권장됩니다.</div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>아래 Level을 클릭해 보세요.</strong> 선택한 AIAS Level에 맞는 Syllabus 문구가 아래에 표시됩니다.</span></div>
-<div class="tabs visual-tabs cols-5" data-tabs="aias"><button class="tab framework-tab tone-1 active" data-target="aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">아래 Level을 클릭하면 해당 Level에 맞는 Syllabus 문구 예시가 표시됩니다.</div><div class="syllabus-guide-secondary">선택한 AIAS Level에 맞는 Syllabus 문구가 아래에 표시됩니다.</div></div></div><div class="tabs visual-tabs cols-5" data-tabs="aias"><button class="tab framework-tab tone-1 active" data-target="aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
 <div class="panel active framework-panel" id="aias1"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 1: No AI</div><p class="example-copy">Generative AI tools may not be used in designated assessments. The work must be completed under the conditions specified by the instructor and demonstrate your own knowledge, understanding, and skills. Unless explicitly authorized, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="aias2"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 2: AI Planning</div><p class="example-copy">You may use generative AI for planning activities such as brainstorming, outlining, idea development, and initial research. Your final submission must show how you independently developed and refined those ideas. Follow the assessment instructions for any required disclosure or evidence of AI use, and remain responsible for the accuracy and academic integrity of your work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="aias3"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 3: AI Collaboration</div><p class="example-copy">You may use generative AI for designated tasks such as idea generation, drafting, feedback, refinement, and evaluation. You must critically evaluate and modify AI-generated content so that your own understanding and judgment remain evident. Follow the assessment instructions for disclosure or documentation of AI use, and remain responsible for the accuracy and academic integrity of your final work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
@@ -684,8 +849,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">CATEGORY 3<span class="subline">Integral role</span></td><td>핵심적 역할</td><td>GenAI의 효과적·비판적·책임 있는 활용 자체가 평가 수행과 학습성과의 중요한 일부인 경우</td></tr>
 </tbody></table></div>
 <div class="note">Category는 formal policy가 아니라 평가에서 허용되는 GenAI 사용을 설계·설명·소통하기 위한 resource입니다. 교수자는 Category를 지정한 뒤 추가 조건·제한·허용사항을 설정할 수 있으며, 해당 조건은 학생에게 명확히 안내해야 합니다. 개별 assessment instructions가 과목의 일반 안내보다 우선합니다.</div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>아래 Category를 클릭해 보세요.</strong> 선택한 UCL Category에 맞는 Syllabus 문구가 아래에 표시됩니다.</span></div>
-<div class="tabs visual-tabs cols-3" data-tabs="ucl"><button class="tab framework-tab tone-1 active" data-target="ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="ucl-option-1"><p class="lead" style="margin-bottom:8px">GenAI 사용이 평가 목적에 적절하지 않거나 허용되지 않는 평가에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">아래 Category를 클릭하면 해당 Category에 맞는 Syllabus 문구 예시가 표시됩니다.</div><div class="syllabus-guide-secondary">선택한 UCL Category에 맞는 Syllabus 문구가 아래에 표시됩니다.</div></div></div><div class="tabs visual-tabs cols-3" data-tabs="ucl"><button class="tab framework-tab tone-1 active" data-target="ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="ucl-option-1"><p class="lead" style="margin-bottom:8px">GenAI 사용이 평가 목적에 적절하지 않거나 허용되지 않는 평가에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="ucl-option-2"><p class="lead" style="margin-bottom:8px">학생이 저자성을 유지하면서 GenAI를 제한적인 보조 도구로 활용하는 평가에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 2</div><p class="example-copy">You may use generative AI in a limited, critical, and responsible way to support designated assessments. Appropriate uses may include idea exploration, feedback, testing, language support, or other assistive tasks specified by the instructor. Generative AI must not complete the assessment on your behalf, and you remain the author of the submitted work. Follow all assessment-specific disclosure or acknowledgement requirements.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="ucl-option-3"><p class="lead" style="margin-bottom:8px">GenAI를 핵심 도구로 활용하고, 효과적·비판적·책임 있는 사용 자체를 평가하는 경우에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 3</div><p class="example-copy">Generative AI is an integral part of designated assessments in this course. You are expected to use relevant AI tools effectively, critically, and responsibly to complete the task and to demonstrate informed judgment about their outputs. Assessment instructions will specify the required AI activities, evidence, and acknowledgement. Your effective and responsible use of AI may form part of the assessment criteria.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">Category 1에서는 왜 AI 사용이 적절하지 않은지 교육적 이유를 설명해 주십시오. Category 2에서는 허용되는 보조활동의 범위를, Category 3에서는 학생이 수행해야 할 AI 활용과 평가기준을 구체적으로 안내해 주십시오. 공개·인정·기록·인용에 관한 안내가 필요한 경우 Section 4 / AI 활용 기준 구체화를 참고해 주십시오.</div></div>
@@ -694,8 +858,7 @@ body.large-text .nav-en{font-size:11.5px}
 <div class="table-wrap fit-table fit-monash"><table><thead><tr><th>교수자가 정할 항목</th><th>학생에게 안내할 내용</th></tr></thead><tbody>
 <tr><td class="td-title">WHY</td><td>이 평가에서 AI를 허용하거나 제한하는 교육적 이유</td></tr><tr><td class="td-title">WHAT</td><td>사용 가능한 AI 도구, 활동 및 과제 부분</td></tr><tr><td class="td-title">HOW</td><td>허용된 AI를 어떤 방식으로 활용하고 기록하고 acknowledge해야 하는지</td></tr><tr><td class="td-title">PRIORITY</td><td>과목의 일반 정책과 assessment-specific statement가 다를 경우 무엇이 우선하는지</td></tr>
 </tbody></table></div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>아래 Example을 클릭해 보세요.</strong> 선택한 Monash Statement 예시에 맞는 Syllabus 문구가 아래에 표시됩니다.</span></div>
-<div class="tabs visual-tabs cols-3" data-tabs="monash"><button class="tab framework-tab tone-1 active" data-target="monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="monash-option-1"><p class="lead" style="margin-bottom:8px">학생의 독립적인 지식·기술을 확인하기 위해 AI 사용을 허용하지 않는 평가</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">아래 Example을 클릭하면 해당 유형의 Syllabus Statement 예시가 표시됩니다.</div><div class="syllabus-guide-secondary">선택한 Monash Statement 예시에 맞는 Syllabus 문구가 아래에 표시됩니다.</div></div></div><div class="tabs visual-tabs cols-3" data-tabs="monash"><button class="tab framework-tab tone-1 active" data-target="monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="monash-option-1"><p class="lead" style="margin-bottom:8px">학생의 독립적인 지식·기술을 확인하기 위해 AI 사용을 허용하지 않는 평가</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="monash-option-2"><p class="lead" style="margin-bottom:8px">AI를 특정 목적과 범위 안에서 허용하고 기록·acknowledgement를 요구하는 평가</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Permitted with Conditions</div><p class="example-copy">You may use generative AI only for the purposes identified in this assessment, such as brainstorming, feedback, language support, or other permitted tasks. You must remain the author of the submitted work, critically review AI-generated output, and document and acknowledge your AI use as instructed. Uses not explicitly permitted are not allowed.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="monash-option-3"><p class="lead" style="margin-bottom:8px">AI 활용 자체가 과제 수행의 중요한 일부이며 사용과정과 판단을 함께 평가하는 경우</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Expected / Integrated</div><p class="example-copy">Generative AI is an expected part of this assessment. Use AI tools in accordance with the assessment instructions, critically evaluate and adapt their outputs, and clearly document and acknowledge how AI contributed to your work. The assessment may evaluate both the quality of the final outcome and your responsible use of AI.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">평가별로 AI를 허용하거나 제한하는 교육적 이유와 사용 가능한 도구·활동·범위를 명확히 안내해 주십시오. AI 사용이 허용되는 경우에는 기록 및 acknowledgement 요구와 과목의 일반 정책보다 assessment-specific statement가 우선하는지 여부도 구체적으로 제시해 주십시오. 공개·인정·기록·인용에 관한 안내가 필요한 경우 Section 4 / AI 활용 기준 구체화를 참고해 주십시오.</div></div>
@@ -705,8 +868,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">LANE 1<br/><span style="color:#3279bd">SECURE</span></td><td>학습 결과 평가</td><td>감독 조건에서 학생의 학습성과를 독립적으로 확인</td><td>AI 사용 여부는 examiner가 정하고 외부 지원을 제한</td></tr>
 <tr><td class="td-title">LANE 2<br/><span style="color:#00a79d">OPEN</span></td><td>학습을 위한 평가</td><td>실제 학습 조건에서 관련 도구를 활용하여 과제를 처리</td><td>필요한 경우 AI 도구 활용을 허용하고 지원</td></tr>
 </tbody></table></div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>아래 Lane을 클릭해 보세요.</strong> 선택한 Secure / Open Assessment 경로에 맞는 Syllabus 문구가 아래에 표시됩니다.</span></div>
-<div class="tabs visual-tabs cols-2" data-tabs="sydney"><button class="tab framework-tab tone-1 active" data-target="sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="sydney-option-1"><p class="lead" style="margin-bottom:8px">학생의 학습성과를 독립적으로 확인하는 평가에 사용합니다.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">아래 Lane을 클릭하면 Secure / Open에 맞는 Syllabus 문구 예시가 표시됩니다.</div><div class="syllabus-guide-secondary">선택한 Secure / Open Assessment 경로에 맞는 Syllabus 문구가 아래에 표시됩니다.</div></div></div><div class="tabs visual-tabs cols-2" data-tabs="sydney"><button class="tab framework-tab tone-1 active" data-target="sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="sydney-option-1"><p class="lead" style="margin-bottom:8px">학생의 학습성과를 독립적으로 확인하는 평가에 사용합니다.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="panel framework-panel" id="sydney-option-2"><p class="lead" style="margin-bottom:8px">실제 문제 해결과 학습과정에서 관련 도구를 활용하는 평가에 사용합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Open Assessment</div><p class="example-copy">This is an open assessment. You may use relevant tools, including generative AI where appropriate, to support your work in accordance with the assessment instructions. You are expected to use these tools responsibly, critically evaluate their outputs, and meet any disclosure, acknowledgement, or documentation requirements specified for the assessment.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">Lane 1에서는 어떤 학습성과를 독립적으로 확인할지, Lane 2에서는 어떤 도구 활용을 허용하고 지원할지 정해 주십시오. 한 과목 안에서도 assessment별로 서로 다른 Lane을 적용할 수 있습니다. 공개·인정·기록·인용에 관한 안내가 필요한 경우 Section 4 / AI 활용 기준 구체화를 참고해 주십시오.</div></div>
 </section>
@@ -814,8 +976,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">Level 5<br/>AI Exploration</td><td>Explore AI Use</td><td>Assessments in which creatively exploring new approaches, insights, or solutions through AI use is itself part of the learning objective.</td></tr>
 </tbody></table></div>
 <div class="caption">Note: AIAS is not simply a scale of how much AI is permitted; it is an assessment-design framework. Level selection should be considered together with learning outcomes, task structure, required evidence, and assessment criteria.</div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>Click a Level below.</strong> Syllabus language for the selected AIAS Level will appear below.</span></div>
-<div class="tabs visual-tabs cols-5" data-tabs="en-aias"><button class="tab framework-tab tone-1 active" data-target="en-aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="en-aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="en-aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="en-aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="en-aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">Click a Level below to view the corresponding syllabus language example.</div><div class="syllabus-guide-secondary">Syllabus language for the selected AIAS Level will appear below.</div></div></div><div class="tabs visual-tabs cols-5" data-tabs="en-aias"><button class="tab framework-tab tone-1 active" data-target="en-aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="en-aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="en-aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="en-aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="en-aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
 <div class="panel active framework-panel" id="en-aias1"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 1: No AI</div><p class="example-copy">Generative AI tools may not be used in designated assessments. The work must be completed under the conditions specified by the instructor and demonstrate your own knowledge, understanding, and skills. Unless explicitly authorized, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-aias2"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 2: AI Planning</div><p class="example-copy">You may use generative AI for planning activities such as brainstorming, outlining, idea development, and initial research. Your final submission must show how you independently developed and refined those ideas. Follow the assessment instructions for any required disclosure or evidence of AI use, and remain responsible for the accuracy and academic integrity of your work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-aias3"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 3: AI Collaboration</div><p class="example-copy">You may use generative AI for designated tasks such as idea generation, drafting, feedback, refinement, and evaluation. You must critically evaluate and modify AI-generated content so that your own understanding and judgment remain evident. Follow the assessment instructions for disclosure or documentation of AI use, and remain responsible for the accuracy and academic integrity of your final work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
@@ -830,8 +991,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">CATEGORY 3<span class="subline">Integral role</span></td><td>Integral Role</td><td>When effective, critical, and responsible use of GenAI is itself an important part of the assessment and intended learning outcomes.</td></tr>
 </tbody></table></div>
 <div class="note">The categories are a resource for designing, explaining, and communicating permitted GenAI use in assessment; they are not a formal policy. After assigning a category, instructors may set additional conditions, restrictions, or permissions, which should be communicated clearly to students. Assessment-specific instructions take precedence over general course guidance.</div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>Click a Category below.</strong> Syllabus language for the selected UCL Category will appear below.</span></div>
-<div class="tabs visual-tabs cols-3" data-tabs="en-ucl"><button class="tab framework-tab tone-1 active" data-target="en-ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="en-ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="en-ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="en-ucl-option-1"><p class="lead" style="margin-bottom:8px">Suitable for assessments where GenAI use is inappropriate for the assessment purpose or is not permitted.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">Click a Category below to view the corresponding syllabus language example.</div><div class="syllabus-guide-secondary">Syllabus language for the selected UCL Category will appear below.</div></div></div><div class="tabs visual-tabs cols-3" data-tabs="en-ucl"><button class="tab framework-tab tone-1 active" data-target="en-ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="en-ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="en-ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="en-ucl-option-1"><p class="lead" style="margin-bottom:8px">Suitable for assessments where GenAI use is inappropriate for the assessment purpose or is not permitted.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-ucl-option-2"><p class="lead" style="margin-bottom:8px">Suitable for assessments where students retain authorship while using GenAI as a limited assistive tool.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 2</div><p class="example-copy">You may use generative AI in a limited, critical, and responsible way to support designated assessments. Appropriate uses may include idea exploration, feedback, testing, language support, or other assistive tasks specified by the instructor. Generative AI must not complete the assessment on your behalf, and you remain the author of the submitted work. Follow all assessment-specific disclosure or acknowledgement requirements.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-ucl-option-3"><p class="lead" style="margin-bottom:8px">Suitable where GenAI is an integral tool and effective, critical, and responsible use is itself being assessed.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 3</div><p class="example-copy">Generative AI is an integral part of designated assessments in this course. You are expected to use relevant AI tools effectively, critically, and responsibly to complete the task and to demonstrate informed judgment about their outputs. Assessment instructions will specify the required AI activities, evidence, and acknowledgement. Your effective and responsible use of AI may form part of the assessment criteria.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For Category 1, explain the educational reason why AI use is inappropriate. For Category 2, define the scope of permitted assistive activities. For Category 3, specify the AI-enabled work students are expected to undertake and the criteria by which that work will be assessed. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, please refer to Section 4 / Clarifying AI Use Expectations.</div></div>
@@ -840,8 +1000,7 @@ body.large-text .nav-en{font-size:11.5px}
 <div class="table-wrap fit-table fit-monash"><table><thead><tr><th>What Instructors Need to Specify</th><th>What Students Need to Know</th></tr></thead><tbody>
 <tr><td class="td-title">WHY</td><td>The educational reason for permitting or restricting AI in the assessment.</td></tr><tr><td class="td-title">WHAT</td><td>Which AI tools, activities, and parts of the task may be used.</td></tr><tr><td class="td-title">HOW</td><td>How permitted AI may be used, documented, and acknowledged.</td></tr><tr><td class="td-title">PRIORITY</td><td>Which guidance takes precedence when the general course policy differs from the assessment-specific statement.</td></tr>
 </tbody></table></div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>Click an Example below.</strong> Syllabus language for the selected Monash Statement example will appear below.</span></div>
-<div class="tabs visual-tabs cols-3" data-tabs="en-monash"><button class="tab framework-tab tone-1 active" data-target="en-monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="en-monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="en-monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="en-monash-option-1"><p class="lead" style="margin-bottom:8px">An assessment that does not permit AI because it is intended to verify students’ independent knowledge or skills.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">Click an Example below to view the corresponding syllabus statement example.</div><div class="syllabus-guide-secondary">Syllabus language for the selected Monash Statement example will appear below.</div></div></div><div class="tabs visual-tabs cols-3" data-tabs="en-monash"><button class="tab framework-tab tone-1 active" data-target="en-monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="en-monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="en-monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="en-monash-option-1"><p class="lead" style="margin-bottom:8px">An assessment that does not permit AI because it is intended to verify students’ independent knowledge or skills.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-monash-option-2"><p class="lead" style="margin-bottom:8px">An assessment that permits AI for specified purposes and within defined limits, with documentation and acknowledgement requirements.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Permitted with Conditions</div><p class="example-copy">You may use generative AI only for the purposes identified in this assessment, such as brainstorming, feedback, language support, or other permitted tasks. You must remain the author of the submitted work, critically review AI-generated output, and document and acknowledge your AI use as instructed. Uses not explicitly permitted are not allowed.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-monash-option-3"><p class="lead" style="margin-bottom:8px">An assessment where AI use is an important part of task performance and the process and judgment involved in using AI are also assessed.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Expected / Integrated</div><p class="example-copy">Generative AI is an expected part of this assessment. Use AI tools in accordance with the assessment instructions, critically evaluate and adapt their outputs, and clearly document and acknowledge how AI contributed to your work. The assessment may evaluate both the quality of the final outcome and your responsible use of AI.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For each assessment, clearly explain the educational reason for permitting or restricting AI and specify the tools, activities, and scope that are allowed. Where AI is permitted, state any documentation or acknowledgement requirements and clarify whether the assessment-specific statement takes precedence over the general course policy. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, please refer to Section 4 / Clarifying AI Use Expectations.</div></div>
@@ -851,8 +1010,7 @@ body.large-text .nav-en{font-size:11.5px}
 <tr><td class="td-title">LANE 1<br/><span style="color:#3279bd">SECURE</span></td><td>Assessment of Learning</td><td>Independently verifies student learning outcomes under supervised or controlled conditions.</td><td>The examiner determines whether AI may be used and external assistance is restricted.</td></tr>
 <tr><td class="td-title">LANE 2<br/><span style="color:#00a79d">OPEN</span></td><td>Assessment for Learning</td><td>Students complete tasks using relevant tools under authentic learning conditions.</td><td>AI-tool use may be permitted and supported where appropriate.</td></tr>
 </tbody></table></div>
-<div class="syllabus-click-guide"><span class="click-icon" aria-hidden="true"></span><span><strong>Click a Lane below.</strong> Syllabus language for the selected Secure / Open Assessment pathway will appear below.</span></div>
-<div class="tabs visual-tabs cols-2" data-tabs="en-sydney"><button class="tab framework-tab tone-1 active" data-target="en-sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="en-sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="en-sydney-option-1"><p class="lead" style="margin-bottom:8px">Use for assessments intended to independently verify student learning outcomes.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="syllabus-click-guide syllabus-click-guide-v26"><div class="syllabus-guide-label">SYLLABUS<br/>EXAMPLE</div><div class="syllabus-guide-copy"><div class="syllabus-guide-primary">Click a Lane below to view the corresponding Secure / Open syllabus language example.</div><div class="syllabus-guide-secondary">Syllabus language for the selected Secure / Open Assessment pathway will appear below.</div></div></div><div class="tabs visual-tabs cols-2" data-tabs="en-sydney"><button class="tab framework-tab tone-1 active" data-target="en-sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="en-sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="en-sydney-option-1"><p class="lead" style="margin-bottom:8px">Use for assessments intended to independently verify student learning outcomes.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="panel framework-panel" id="en-sydney-option-2"><p class="lead" style="margin-bottom:8px">Use for assessments where relevant tools are part of authentic problem solving and the learning process.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Open Assessment</div><p class="example-copy">This is an open assessment. You may use relevant tools, including generative AI where appropriate, to support your work in accordance with the assessment instructions. You are expected to use these tools responsibly, critically evaluate their outputs, and meet any disclosure, acknowledgement, or documentation requirements specified for the assessment.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
 <div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For Lane 1, decide which learning outcomes must be verified independently. For Lane 2, decide which tools may be used and supported. Different assessments within the same course may use different lanes. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, please refer to Section 4 / Clarifying AI Use Expectations.</div></div>
 </section>
