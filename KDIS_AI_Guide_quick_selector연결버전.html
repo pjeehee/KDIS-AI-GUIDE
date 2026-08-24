@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="KDI School KDIS AI GUIDE - bilingual web edition of the Generative AI Use Guide" name="description"/>
+<title>KDIS AI GUIDE | Generative AI Use Guide</title>
+<style>
+:root{
+  --navy:#16425f;--navy2:#10364f;--green:#086b60;--teal:#00a79d;--mint:#70c9bd;
+  --coral:#e65743;--orange:#f49a3d;--blue:#3279bd;--purple:#8155cc;
+  --ink:#173a50;--text:#4f6b7b;--muted:#778c98;--line:#c6dce4;--soft:#edf7f8;
+  --soft2:#dff0f4;--cream:#faf8f2;--white:#fff;--bg:#f4f7f7;
+  --shadow:0 12px 32px rgba(20,62,86,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;line-height:1.62;letter-spacing:-.01em}
+a{color:inherit}
+button,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(4,102,90,.98);color:#fff;border-bottom:3px solid var(--mint)}
+.topbar-inner{max-width:1440px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}.brand-logo{width:34px;height:34px;border-radius:3px;background:linear-gradient(90deg,var(--coral) 0 50%,var(--mint) 50%)}
+.brand-kicker{font-size:10px;opacity:.8;letter-spacing:.12em}.brand-name{font-size:18px;font-weight:850;white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);padding:8px 12px;color:#fff;text-decoration:none;font-size:12px;font-weight:750}
+.lang-switch{display:flex;gap:3px;padding:4px;background:rgba(255,255,255,.12);border-radius:999px}.lang-btn{border:0;background:transparent;color:#fff;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer}.lang-btn.active{background:#fff;color:var(--green)}
+.layout{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px}
+.sidebar{position:sticky;top:82px;height:calc(100vh - 106px);overflow:auto;background:#fff;border:1px solid #dce7e9;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.side-label{font-size:11px;font-weight:900;color:var(--green);letter-spacing:.12em;margin:0 0 10px}.nav{display:flex;flex-direction:column;gap:3px}.nav a{text-decoration:none;padding:9px 9px;border-radius:9px;display:grid;grid-template-columns:30px 1fr;gap:7px;font-size:13px;line-height:1.35}.nav a:hover,.nav a.active{background:#eef7f5}.nav-num{font-weight:900;color:var(--coral)}.nav-en{display:block;font-size:10px;color:#8a999f;margin-top:2px}.nav-sub{margin-left:38px;font-size:11px!important;padding:6px 8px!important;display:block!important;color:#617984}.side-foot{border-top:1px solid #dce7e9;margin-top:14px;padding-top:13px;font-size:11px;color:#6e838e}
+.main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 170px;min-height:330px;margin-bottom:24px}.hero-main{padding:50px 54px}.hero-kicker{font-size:11px;color:#bae4de;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero-kicker:after{content:"";display:inline-block;width:42px;height:3px;background:var(--mint);vertical-align:middle;margin-left:10px}.hero h1{font-size:43px;line-height:1.1;margin:18px 0 10px;letter-spacing:-.05em}.hero-sub{font-size:17px;font-weight:650;margin:0 0 18px}.hero p{max-width:790px;color:#e0eaee;font-size:14px}.hero-bars{display:grid;grid-template-columns:1fr 1fr}.hero-bars div:first-child{background:var(--coral)}.hero-bars div:last-child{background:var(--mint)}
+.section{scroll-margin-top:96px;background:#fff;border:1px solid #dce7e9;border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 38px;margin-bottom:24px}.section-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}.section-num{font-size:17px;color:var(--coral);font-weight:900;margin-top:4px;white-space:nowrap}.section h2{font-size:29px;line-height:1.2;letter-spacing:-.04em;margin:0;color:var(--navy)}.section-en{font-size:11px;color:#82949d;margin-top:4px}.lead{font-size:14px;color:#526d7c;max-width:1000px;margin:0 0 24px}.lead + .lead{margin-top:-10px}
+.subhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px}.subno{color:var(--coral);font-size:21px;font-weight:900}.subhead h3{font-size:22px;margin:0;color:var(--navy);letter-spacing:-.03em}.minor-title{font-size:19px;font-weight:850;color:var(--navy);margin:26px 0 12px}.rule-title{font-size:14px;font-weight:900;color:var(--green);letter-spacing:.02em;margin-bottom:5px}.caption{font-size:11px;color:#748a95;margin-top:10px}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid #d7e4e7;border-radius:14px;padding:18px;background:#fff}.card strong{color:var(--navy)}.card small{display:block;color:#7f929b;margin-top:3px}.card p{margin:8px 0 0;font-size:13px;color:#5c747f}.guide-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.guide-cards .card{border-top:4px solid var(--mint)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.table-wrap table{width:100%;border-collapse:collapse;min-width:860px}.table-wrap th{background:#155778;color:#fff;font-size:13px;text-align:center;padding:12px 13px;border-right:1px solid rgba(255,255,255,.4)}.table-wrap td{font-size:13px;color:#4c6878;padding:13px 13px;border-right:1px solid #bdd6df;border-top:1px solid #bdd6df;vertical-align:middle}.table-wrap tbody tr:nth-child(odd) td{background:#e4f2f5}.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}.td-title{font-weight:800;color:#124b6b!important}.subline{display:block;font-size:10px;color:#607b8a;margin-top:2px;font-weight:600}
+.wide-table table{min-width:1040px}
+.landscape-table{overflow-x:visible}
+.landscape-table table{min-width:0;width:100%;table-layout:fixed}
+.landscape-table th:nth-child(1),.landscape-table td:nth-child(1){width:20%}
+.landscape-table th:nth-child(2),.landscape-table td:nth-child(2){width:22%}
+.landscape-table th:nth-child(3),.landscape-table td:nth-child(3){width:33%}
+.landscape-table th:nth-child(4),.landscape-table td:nth-child(4){width:25%}
+.landscape-table th:nth-child(4){white-space:nowrap}
+.landscape-table td:nth-child(4){font-weight:650;color:#3f6071}
+.framework-comparison-table td:nth-child(4){font-weight:400;color:#4c6878}
+.landscape-table th,.landscape-table td{overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:1120px){
+  .landscape-table{overflow-x:auto}
+  .landscape-table table{min-width:900px;table-layout:auto}
+}
+
+.framework-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.framework-card{border:1px solid #d8e5e8;border-radius:14px;padding:18px;cursor:pointer;transition:.15s;background:#fff}.framework-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(20,62,86,.07)}.framework-card.selected{background:#edf8f6;border-color:#97d4cb}.tag{font-size:10px;font-weight:900;color:var(--green);letter-spacing:.08em}.framework-card h4{font-size:17px;margin:6px 0;color:var(--navy)}.framework-card p{font-size:12px;margin:0;color:#627985}.callout{margin-top:12px;border-left:4px solid var(--mint);background:#f0f9f7;padding:13px 15px;border-radius:0 10px 10px 0;font-size:13px;color:#4a6572}.info-line{margin:18px 0 4px;border-top:1px solid #dce7e9;padding-top:17px}.choice-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:10px 4px;border-bottom:1px dashed #dfe8ea;font-size:13px}.choice-left{display:flex;align-items:flex-start;gap:10px}.dot{width:9px;height:9px;background:var(--coral);border-radius:50%;margin-top:6px;flex:0 0 auto}.choice-link{font-weight:850;color:#0f5071;text-decoration:none;text-align:right;white-space:nowrap}.choice-link:hover{text-decoration:underline}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid #c9dce1;background:#fff;color:#315b70;padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.panel{display:none}.panel.active{display:block}
+.level-summary{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:0;border:1px solid #bcd5dd;border-radius:10px;overflow:hidden;margin-bottom:16px}.level-summary>div{padding:11px 13px;background:#f8fbfc;border-right:1px solid #bcd5dd;font-size:12px}.level-summary>div:last-child{border-right:0}.level-summary b{display:block;color:#124b6b;margin-bottom:3px}.example-box{background:#dff2f6;border-top:3px solid var(--teal);padding:15px 17px;margin:11px 0;border-radius:0 0 9px 9px}.example-label{font-size:11px;text-transform:uppercase;font-weight:900;color:#55717f;letter-spacing:.02em}.example-title{font-size:15px;font-weight:850;color:#0f5071;margin:6px 0}.example-copy{font-size:13px;line-height:1.52;color:#4f6c7b;margin:0}.example-actions{display:flex;justify-content:flex-end;margin-top:10px}.copy-btn{border:1px solid #8fc8c1;background:#fff;color:#087066;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}.copy-btn:hover{background:#f2faf8}.faculty-note{display:grid;grid-template-columns:34px 92px minmax(0,1fr);align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e2eaec}.faculty-icon{width:30px;height:30px;border-radius:50%;background:#08a8a1;color:#fff;display:grid;place-items:center;font-weight:900}.faculty-title{font-size:12px;font-weight:900;color:#155270}.faculty-text{font-size:11px;color:#607c8b;line-height:1.55}
+.accordion{border:1px solid #d5e3e6;border-radius:12px;overflow:hidden;margin-top:10px}.acc-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 15px;background:#f7fbfb;cursor:pointer;font-weight:850;color:#164d69}.acc-head small{font-size:10px;color:#6e858f}.acc-body{display:none;padding:16px}.accordion.open .acc-body{display:block}.accordion.open .acc-head{background:#eaf6f4}.acc-head:after{content:"+";font-size:18px}.accordion.open .acc-head:after{content:"−"}
+.policy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.policy-card{border:1px solid #d6e4e7;border-radius:13px;padding:16px;background:#fff}.policy-card .k{font-size:9px;color:var(--green);font-weight:900;letter-spacing:.07em}.policy-card h4{margin:5px 0 6px;font-size:15px;color:var(--navy)}.policy-card p{font-size:12px;color:#5e7682;margin:0}
+.note{background:#e9f6f7;border-top:2px solid var(--teal);padding:14px 16px;font-size:12px;color:#526e7c;border-radius:0 0 10px 10px;margin-top:14px}.note b{color:#0f5570}.disclosure-table td:first-child{width:38%}.disclosure-table td:last-child{font-size:14px;line-height:1.55}.disclosure-table .label{display:block;color:#00a39a;font-weight:800;font-size:11px;margin-bottom:6px}.responsible-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resp-card{border:1px solid #cbdfe4;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:190px minmax(0,1fr);min-height:150px}.resp-key{background:#e2f2f5;padding:16px;color:#114d6b;font-weight:850;display:flex;flex-direction:column;justify-content:center}.resp-key small{font-size:10px;color:#496c7e;margin-top:3px}.resp-content{padding:15px 16px;display:flex;flex-direction:column;justify-content:center}.resp-content p{font-size:12.5px;color:#405f70;margin:0 0 11px;line-height:1.65}.syllabus{background:#edf8f9;border-top:1px solid #91ced1;padding:10px 11px}.syllabus b{display:block;color:#00786f;font-size:10px;margin-bottom:5px}.syllabus span{font-size:12px;color:#5a737f;line-height:1.55}
+.ref-list{display:grid;gap:8px}.ref{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid #d7e5e8;border-radius:11px;background:#fff}.ref:nth-child(odd){background:#f1f8f9}.ref-org{font-weight:850;color:#154e6c;font-size:12px}.ref-title{font-size:12px;color:#4f6b79}.ref a{font-size:11px;font-weight:850;color:#08726a;text-decoration:none;white-space:nowrap}.ref a:hover{text-decoration:underline}
+.en-screen{display:none}.en-screen.active{display:block}.ko-screen.hidden{display:none}.coming{min-height:65vh;display:grid;place-items:center}.coming-card{max-width:720px;text-align:center;background:#fff;border:1px solid #d9e7e9;border-radius:20px;padding:48px;box-shadow:var(--shadow)}.coming-card h2{font-size:30px;color:var(--navy);margin:0 0 12px}.coming-card p{color:#5d7580;font-size:14px}.coming-tag{display:inline-block;background:#eaf6f4;color:#07736a;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:900;margin-bottom:14px}
+footer{max-width:1440px;margin:0 auto 28px;padding:8px 24px;color:#758992;font-size:11px;text-align:center}.mobile-menu{display:none}
+@media(max-width:1150px){.guide-cards{grid-template-columns:repeat(3,1fr)}.framework-grid{grid-template-columns:repeat(2,1fr)}.policy-grid{grid-template-columns:repeat(2,1fr)}.responsible-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:15px}.sidebar{position:static;height:auto}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-sub{display:none!important}.hero{grid-template-columns:1fr}.hero-bars{height:15px}.hero-main{padding:36px 30px}.hero h1{font-size:35px}.section{padding:28px 24px}.guide-cards,.card-grid{grid-template-columns:1fr 1fr}.header-actions .pill{display:none}.ref{grid-template-columns:150px 1fr}.ref a{grid-column:2}.faculty-note{grid-template-columns:30px 80px 1fr}}
+@media(max-width:600px){.topbar-inner{padding:10px 12px}.brand-kicker{display:none}.brand-name{font-size:15px}.lang-btn{padding:7px 9px}.layout{padding:10px}.sidebar{padding:12px}.nav{grid-template-columns:1fr 1fr}.nav a{font-size:11px}.hero-main{padding:30px 22px}.hero h1{font-size:30px}.section{padding:24px 18px;border-radius:14px}.section h2{font-size:24px}.guide-cards,.card-grid,.framework-grid,.policy-grid{grid-template-columns:1fr}.choice-row{grid-template-columns:1fr}.choice-link{text-align:left;padding-left:19px}.level-summary{grid-template-columns:1fr}.level-summary>div{border-right:0;border-bottom:1px solid #bcd5dd}.level-summary>div:last-child{border-bottom:0}.resp-card{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.ref a{grid-column:auto}.faculty-note{grid-template-columns:30px 1fr}.faculty-text{grid-column:2}.coming-card{padding:34px 20px}.responsible-grid{grid-template-columns:1fr}}
+@media print{.topbar,.sidebar,.copy-btn{display:none!important}.layout{display:block;max-width:none}.section,.hero{box-shadow:none;break-inside:avoid}.section{border:1px solid #ccdfe3}.main{width:100%}}
+
+/* === Readability & UI polish v2 === */
+:root{
+  --ink:#102f42;
+  --text:#294d60;
+  --muted:#657f8d;
+  --line:#b9d2da;
+  --bg:#f3f6f6;
+  --shadow:0 10px 28px rgba(16,54,79,.08);
+}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{
+  font-family:"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.76;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-weight:450;
+}
+.topbar-inner{padding:13px 24px}
+.brand-name{font-size:20px;letter-spacing:-.025em}
+.pill,.lang-btn{font-size:13px}
+.layout{grid-template-columns:292px minmax(0,1fr);gap:28px;padding:28px;max-width:1500px}
+.sidebar{padding:20px 18px;top:84px;height:calc(100vh - 112px)}
+.side-label{font-size:12px}.nav{gap:4px}.nav a{font-size:14px;line-height:1.45;padding:10px 10px}.nav-en{font-size:11px;line-height:1.35}.nav-sub{font-size:12px!important;line-height:1.4!important}
+.hero{min-height:365px}.hero-main{padding:56px 60px}.hero h1{font-size:48px;line-height:1.08;letter-spacing:-.045em}.hero-sub{font-size:19px}.hero p{font-size:16px;line-height:1.75;color:#edf5f7}
+.section{padding:42px 46px;margin-bottom:28px}.section h2{font-size:32px;line-height:1.22}.section-en{font-size:12px}.section-num{font-size:18px}.lead{font-size:16px;line-height:1.8;color:#35596b;max-width:1080px}.subhead{margin:34px 0 16px}.subno{font-size:22px}.subhead h3{font-size:24px}.minor-title{font-size:20px}.rule-title{font-size:15px}
+.card p,.framework-card p,.policy-card p,.callout,.choice-row,.note{font-size:14px;line-height:1.7}.framework-card h4{font-size:18px}.card strong{font-size:15px}
+.table-wrap{border-color:#a9c8d2}.table-wrap table{min-width:900px}.table-wrap th{font-size:14px;line-height:1.45;padding:14px 14px}.table-wrap td{font-size:14px;line-height:1.7;padding:15px 15px;color:#2f5569}.td-title{font-size:14px}.subline{font-size:11px;line-height:1.45;margin-top:4px}
+.level-summary>div{font-size:14px;line-height:1.6;padding:14px 15px}.tabs{gap:8px}.tab{font-size:13px;padding:9px 14px}
+.example-box{padding:18px 20px;margin:14px 0}.example-label{font-size:12px}.example-title{font-size:16px;line-height:1.45}.example-copy{font-size:14px;line-height:1.72;color:#35596b}.copy-btn{font-size:12px;padding:8px 12px}
+.faculty-note{grid-template-columns:36px 104px minmax(0,1fr);gap:12px}.faculty-title{font-size:13px}.faculty-text{font-size:13px;line-height:1.7;color:#4e6d7c}
+.acc-head{font-size:15px;padding:15px 17px}.acc-head small{font-size:11px}.acc-body{padding:18px}
+.responsible-grid{gap:14px}.resp-card{border-color:#bcd3da}.resp-key{font-size:15px;line-height:1.45}.resp-key small{font-size:11px;line-height:1.4}.resp-content p{font-size:14px;line-height:1.75;color:#31586b}.syllabus b{font-size:11px}.syllabus span{font-size:14px;line-height:1.72;color:#284e61}
+.ref-list{gap:10px}.ref{padding:16px 18px}.ref-org{font-size:14px}.ref-title{font-size:14px;line-height:1.55}.ref a{font-size:13px}
+.choice-row{padding:12px 4px}.choice-link{font-size:14px}
+.caption{font-size:12px;line-height:1.6}
+/* Stronger focus/hover affordances */
+a:focus-visible,button:focus-visible{outline:3px solid #f49a3d;outline-offset:3px}
+.nav a.active{box-shadow:inset 3px 0 0 var(--green)}
+.copy-btn,.tab,.lang-btn,.framework-card,.acc-head{transition:all .15s ease}
+/* Reading width on very large screens */
+.main{max-width:1140px;width:100%;margin:0 auto}
+/* Mobile/tablet */
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;height:auto}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-bars{display:none}.main{max-width:none}}
+@media(max-width:760px){body{font-size:15px}.layout{padding:14px}.section{padding:28px 20px;border-radius:14px}.hero-main{padding:38px 24px}.hero h1{font-size:36px}.section h2{font-size:27px}.lead{font-size:15px}.nav{grid-template-columns:1fr}.header-actions .pill{display:none}.table-wrap th,.table-wrap td{font-size:13px}.framework-grid,.card-grid,.policy-grid{grid-template-columns:1fr}.faculty-note{grid-template-columns:34px 88px minmax(0,1fr)}}
+
+/* Optional one-click larger reading mode */
+.readability-btn{cursor:pointer}
+body.large-text{font-size:17px}
+body.large-text .lead{font-size:17px}
+body.large-text .table-wrap th,body.large-text .table-wrap td{font-size:15px}
+body.large-text .example-copy,body.large-text .syllabus span,body.large-text .resp-content p{font-size:15px}
+body.large-text .faculty-text,body.large-text .choice-row,body.large-text .ref-title,body.large-text .ref-org{font-size:14.5px}
+body.large-text .nav a{font-size:14.5px}
+body.large-text .nav-en{font-size:11.5px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.topbar,.sidebar,.copy-btn,.readability-btn,.lang-switch{display:none!important}.layout{display:block;max-width:none;padding:0}.main{max-width:none}.section,.hero{box-shadow:none;border:1px solid #ccdce1;break-inside:avoid}.table-wrap{overflow:visible}.table-wrap table{min-width:0}.hero{color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.en-screen{display:none}.en-screen.active{display:block}.ko-screen.hidden{display:none}
+
+#enScreen{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+#enScreen .lead,#enScreen .table-wrap td,#enScreen .example-copy,#enScreen .faculty-text,#enScreen .resp-text{letter-spacing:0;line-height:1.65}
+#enScreen .section h2,#enScreen .subhead h3,#enScreen .minor-title{letter-spacing:-.02em}
+
+
+/* ===== Framework selector upgrade: visual tile buttons ===== */
+.visual-tabs{
+  display:grid!important;
+  gap:12px!important;
+  margin:18px 0 16px!important;
+  align-items:stretch;
+}
+.visual-tabs.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.visual-tabs.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.visual-tabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.visual-tabs .tab{
+  --accent:#0b8f86;
+  position:relative;
+  min-height:104px;
+  border:1px solid #c8dce2!important;
+  border-top:5px solid var(--accent)!important;
+  background:#fff!important;
+  color:#163f57!important;
+  padding:13px 13px 12px!important;
+  border-radius:14px!important;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:2px;
+  box-shadow:0 4px 14px rgba(20,65,89,.07);
+  text-align:left;
+  white-space:normal;
+  cursor:pointer;
+  transform:translateY(0);
+}
+.visual-tabs .tab:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent)!important;
+  box-shadow:0 8px 20px rgba(20,65,89,.13);
+}
+.visual-tabs .tab.active{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,white),white 70%)!important;
+  color:#103d55!important;
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent),0 9px 22px rgba(20,65,89,.12);
+}
+.visual-tabs .tab.active:after{
+  content:'✓';position:absolute;right:11px;top:9px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent);color:#fff;font-size:12px;font-weight:900;
+}
+.tab-kicker{font-size:10px;line-height:1.2;letter-spacing:.09em;font-weight:900;color:var(--accent);text-transform:uppercase}
+.tab-main{font-size:27px;line-height:1.05;font-weight:900;color:#124e6e;margin-top:2px}
+.tab-sub{font-size:12px;line-height:1.35;font-weight:800;color:#506f7e;margin-top:4px}
+.visual-tabs .tab.active .tab-main{color:#0b405b}
+.visual-tabs .tone-1{--accent:#3d6bb3}.visual-tabs .tone-2{--accent:#2c93a3}.visual-tabs .tone-3{--accent:#0b9b82}.visual-tabs .tone-4{--accent:#7a76ba}.visual-tabs .tone-5{--accent:#b66a97}
+.framework-panel{animation:panelIn .18s ease-out}
+@keyframes panelIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.framework-panel>.lead:first-child{margin-top:0}
+@media(max-width:980px){.visual-tabs.cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .visual-tabs.cols-5,.visual-tabs.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visual-tabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visual-tabs .tab{min-height:94px;padding:11px!important}.tab-main{font-size:24px}.tab-sub{font-size:11px}
+}
+@media(max-width:470px){.visual-tabs.cols-5,.visual-tabs.cols-3,.visual-tabs.cols-2{grid-template-columns:1fr 1fr}}
+
+
+/* v4: more generous vertical rhythm */
+.hero{margin-bottom:46px!important}
+.section{padding:48px 52px!important;margin-bottom:54px!important}
+.section-head{margin-bottom:26px!important}
+.lead{margin-bottom:30px!important;line-height:1.86!important}
+.lead + .lead{margin-top:-6px!important}
+.subhead{margin:48px 0 22px!important}
+.minor-title{margin-top:34px!important;margin-bottom:16px!important}
+.table-wrap{margin-top:22px!important;margin-bottom:34px!important}
+.guide-cards,.card-grid,.framework-grid,.policy-grid,.responsible-grid{gap:22px!important;margin-top:20px!important;margin-bottom:30px!important}
+.choice-row,.visual-tabs{margin-top:22px!important;margin-bottom:26px!important}
+.framework-panel{padding-top:8px!important;padding-bottom:18px!important}
+.example-box{margin-top:22px!important;margin-bottom:28px!important;padding:28px 30px!important}
+.faculty-note{margin-top:30px!important;margin-bottom:8px!important;padding-top:18px!important;padding-bottom:18px!important}
+.level-summary{margin-top:18px!important;margin-bottom:26px!important}
+.rule-title{margin-top:30px!important;margin-bottom:14px!important}
+.ref{padding-top:20px!important;padding-bottom:20px!important}
+.section > *:last-child{margin-bottom:0!important}
+@media(max-width:760px){
+  .hero{margin-bottom:30px!important}
+  .section{padding:32px 22px!important;margin-bottom:36px!important}
+  .section-head{margin-bottom:20px!important}
+  .subhead{margin:36px 0 18px!important}
+  .table-wrap{margin-bottom:26px!important}
+  .example-box{padding:22px 20px!important;margin-bottom:22px!important}
+}
+
+
+/* v10: Framework guidance typography */
+#frameworks > .minor-title{font-size:22px;font-weight:900;margin-top:32px;margin-bottom:14px;}
+#frameworks > .minor-title + .choice-left{padding:5px 8px 18px !important;}
+#frameworks > .minor-title + .choice-left > div:last-child{font-size:16px !important;line-height:1.85;color:#35596b !important;}
+#frameworks > .choice-row{font-size:16px;line-height:1.75;padding:15px 6px;gap:24px;}
+#frameworks > .choice-row .choice-left{align-items:flex-start;}
+#frameworks > .choice-row .dot{width:10px;height:10px;margin-top:9px;}
+#frameworks > .choice-row .choice-link{font-size:15px;font-weight:900;line-height:1.4;min-width:190px;letter-spacing:-.01em;}
+#enScreen #frameworks > .minor-title + .choice-left > div:last-child{font-size:16px !important;line-height:1.75;}
+#enScreen #frameworks > .choice-row{font-size:16px;line-height:1.65;}
+#enScreen #frameworks > .choice-row .choice-link{font-size:15px;}
+@media(max-width:760px){#frameworks > .minor-title{font-size:20px}#frameworks > .minor-title + .choice-left > div:last-child{font-size:15px !important}#frameworks > .choice-row{font-size:15px;padding:13px 4px}#frameworks > .choice-row .choice-link{font-size:14px;min-width:0}}
+
+/* v12: chooser link emphasis + UCL column rebalance */
+.chooser-link, .framework-jump { font-size: 17px !important; font-weight: 800 !important; }
+#ucl table th:nth-child(1), #ucl table td:nth-child(1){ width:24% !important; }
+#ucl table th:nth-child(2), #ucl table td:nth-child(2){ width:20% !important; }
+#ucl table th:nth-child(3), #ucl table td:nth-child(3){ width:56% !important; }
+#ucl table td:nth-child(1) small, #ucl table td:nth-child(1) .sub, #ucl table td:nth-child(1) .en, #ucl table td:nth-child(1) span[lang="en"] { font-size: 0.95em !important; line-height: 1.45 !important; }
+
+
+/* v15 grouped references: keep every source, group repeated institutions */
+.ref-stats{display:inline-flex;align-items:center;margin:2px 0 18px;padding:8px 12px;border-radius:999px;background:#e8f4f4;color:#165c62;font-size:13px;font-weight:800}.ref-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ref-group{border:1px solid #d3e3e6;border-radius:14px;background:#fff;overflow:hidden}.ref-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;background:#edf7f8;border-bottom:1px solid #d3e3e6}.ref-group-head .ref-org{font-size:15px;font-weight:850;color:#154e6c}.ref-count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:#0f6d68;color:#fff;font-size:12px;font-weight:850}.ref-resources{display:grid}.ref-resource{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:15px 17px;border-bottom:1px solid #e4edef}.ref-resource:last-child{border-bottom:0}.ref-resource .ref-title{font-size:14px;line-height:1.55;color:#425f6d}.ref-resource a{font-size:13px;font-weight:850;color:#08726a;text-decoration:none;white-space:nowrap}.ref-resource a:hover{text-decoration:underline}@media(max-width:850px){.ref-groups{grid-template-columns:1fr}}@media(max-width:520px){.ref-resource{grid-template-columns:1fr;gap:8px}.ref-resource a{justify-self:start}}
+
+/* Framework chooser typography alignment */
+#frameworks .choice-row, #en-frameworks .choice-row { font-size:16px; }
+#frameworks .choice-link, #en-frameworks .choice-link { font-size:16px; }
+@media (max-width:700px){
+  #frameworks .choice-row, #en-frameworks .choice-row { font-size:15px; }
+  #frameworks .choice-link, #en-frameworks .choice-link { font-size:15px; }
+}
+</style>
+<style>
+/* Full-width reading layout: sidebar removed */
+.layout{display:block!important;max-width:1360px!important;margin:0 auto!important;padding:28px 32px!important}
+.sidebar{display:none!important}
+.main{max-width:none!important;width:100%!important;margin:0!important}
+.hero{width:100%!important}
+.section{width:100%!important}
+/* Keep dense comparison tables fully visible within the reading canvas */
+.landscape-table{overflow:visible!important}
+.landscape-table table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.landscape-table th,.landscape-table td{overflow-wrap:anywhere}
+
+/* Full-width comparison tables: fit all columns in the page without a horizontal sidebar/scroll on desktop */
+.approach-table table,.framework-comparison-table table{min-width:0!important;width:100%!important;table-layout:fixed!important}
+.approach-table th:nth-child(1),.approach-table td:nth-child(1){width:22%}
+.approach-table th:nth-child(2),.approach-table td:nth-child(2){width:22%}
+.approach-table th:nth-child(3),.approach-table td:nth-child(3){width:56%}
+.framework-comparison-table th:nth-child(1),.framework-comparison-table td:nth-child(1){width:18%}
+.framework-comparison-table th:nth-child(n+2),.framework-comparison-table td:nth-child(n+2){width:20.5%}
+.approach-table th,.approach-table td,.framework-comparison-table th,.framework-comparison-table td{overflow-wrap:break-word;word-break:keep-all}
+@media(max-width:900px){.layout{padding:16px!important}.landscape-table{overflow-x:auto!important}.landscape-table table{min-width:860px!important;table-layout:fixed!important}.approach-table table,.framework-comparison-table table{min-width:820px!important}}
+@media(max-width:600px){.layout{padding:10px!important}}
+
+/* v6: compact full-width content tables - remove desktop horizontal scrollbars */
+.fit-table{overflow:visible!important}
+.fit-table table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.fit-table th,.fit-table td{overflow-wrap:break-word;word-break:keep-all}
+.fit-aias th:nth-child(1),.fit-aias td:nth-child(1){width:20%}
+.fit-aias th:nth-child(2),.fit-aias td:nth-child(2){width:21%}
+.fit-aias th:nth-child(3),.fit-aias td:nth-child(3){width:59%}
+.fit-ucl th:nth-child(1),.fit-ucl td:nth-child(1){width:15%}
+.fit-ucl th:nth-child(2),.fit-ucl td:nth-child(2){width:30%}
+.fit-ucl th:nth-child(3),.fit-ucl td:nth-child(3){width:55%}
+.fit-monash th:nth-child(1),.fit-monash td:nth-child(1){width:36%}
+.fit-monash th:nth-child(2),.fit-monash td:nth-child(2){width:64%}
+.fit-sydney th:nth-child(1),.fit-sydney td:nth-child(1){width:13%}
+.fit-sydney th:nth-child(2),.fit-sydney td:nth-child(2){width:25%}
+.fit-sydney th:nth-child(3),.fit-sydney td:nth-child(3){width:34%}
+.fit-sydney th:nth-child(4),.fit-sydney td:nth-child(4){width:28%}
+.fit-policy-elements th:nth-child(1),.fit-policy-elements td:nth-child(1){width:31%}
+.fit-policy-elements th:nth-child(2),.fit-policy-elements td:nth-child(2){width:69%}
+.fit-policy-location th:nth-child(1),.fit-policy-location td:nth-child(1){width:28%}
+.fit-policy-location th:nth-child(2),.fit-policy-location td:nth-child(2){width:72%}
+.fit-disclosure th:nth-child(1),.fit-disclosure td:nth-child(1){width:31%}
+.fit-disclosure th:nth-child(2),.fit-disclosure td:nth-child(2){width:69%}
+.guide-cards .card{position:relative;padding-top:44px!important}
+.guide-card-no{position:absolute;top:16px;left:18px;font-size:20px;line-height:1;font-weight:900;color:#e4573d;letter-spacing:.02em}
+@media(max-width:760px){
+  .fit-table{overflow-x:visible!important}
+  .fit-table table{min-width:0!important;table-layout:fixed!important}
+  .fit-table th,.fit-table td{font-size:12px!important;padding:10px 8px!important;word-break:break-word}
+}
+
+</style>
+
+<style>
+/* v14: normalize typography in framework comparison table */
+.framework-comparison-table thead th{
+  font-weight:800 !important;
+}
+.framework-comparison-table tbody td{
+  font-weight:400 !important;
+  color:#4c6878 !important;
+}
+.framework-comparison-table tbody td:first-child{
+  font-weight:800 !important;
+  color:#124b6b !important;
+}
+.framework-comparison-table tbody td:nth-child(2),
+.framework-comparison-table tbody td:nth-child(3),
+.framework-comparison-table tbody td:nth-child(4),
+.framework-comparison-table tbody td:nth-child(5){
+  font-weight:400 !important;
+}
+</style>
+
+<style>
+/* v17: learning-centered framing */
+.framing-box{margin:28px 0 34px;padding:22px 24px;border:1px solid #d9e5e9;border-radius:14px;background:#f7fafb}
+.framing-title{font-size:17px;font-weight:800;color:#173f55;margin-bottom:14px}
+.framing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.framing-grid>div{background:#fff;border:1px solid #e3ecef;border-radius:10px;padding:15px 16px;min-height:112px}
+.framing-grid b{display:block;font-size:15px;color:#123f57;margin-bottom:7px}
+.framing-grid span{display:block;font-size:14px;line-height:1.65;color:#496573}
+@media(max-width:800px){.framing-grid{grid-template-columns:1fr}.framing-grid>div{min-height:0}.framing-box{padding:18px}}
+</style>
+
+<style>
+/* Quick Selector bridge */
+.quick-selector-bridge{margin:30px 0 42px;border:1px solid #c9dce1;border-radius:16px;background:linear-gradient(135deg,#f7fbfb 0%,#edf8f6 100%);box-shadow:0 8px 22px rgba(16,54,79,.07);padding:22px 24px;display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:22px;align-items:center}
+.quick-selector-qr{width:104px;height:104px;border:1px dashed #9fbec7;border-radius:12px;background:#fff;display:grid;place-items:center;text-align:center;color:#607b88;font-size:11px;line-height:1.35;font-weight:800;padding:8px}
+.quick-selector-copy .quick-kicker{font-size:11px;font-weight:900;letter-spacing:.08em;color:#087066;text-transform:uppercase;margin-bottom:5px}
+.quick-selector-copy h4{font-size:19px;line-height:1.3;color:#16425f;margin:0 0 7px}
+.quick-selector-copy p{font-size:14px;line-height:1.7;color:#466675;margin:0}
+.quick-selector-actions{display:flex;align-items:center;justify-content:flex-end}
+.quick-selector-open{display:inline-flex;align-items:center;justify-content:center;min-width:132px;padding:11px 16px;border-radius:10px;background:#086b60;color:#fff!important;text-decoration:none;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(8,107,96,.18)}
+.quick-selector-open:hover{background:#075b52}
+.quick-selector-note{grid-column:2 / 4;margin-top:-8px;font-size:11.5px;line-height:1.55;color:#6a828e}
+@media(max-width:760px){.quick-selector-bridge{grid-template-columns:88px 1fr;gap:16px;padding:18px}.quick-selector-qr{width:82px;height:82px}.quick-selector-actions{grid-column:1 / 3;justify-content:flex-start;padding-left:104px}.quick-selector-note{grid-column:1 / 3;margin-top:0;padding-left:104px}}
+@media(max-width:520px){.quick-selector-bridge{grid-template-columns:1fr}.quick-selector-qr{width:96px;height:96px}.quick-selector-actions,.quick-selector-note{grid-column:1;padding-left:0}.quick-selector-open{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="brand"><div aria-hidden="true" class="brand-logo"></div><div><div class="brand-kicker">KDI SCHOOL · LEARNING INNOVATION DIVISION</div><div class="brand-name">KDIS AI GUIDE</div></div></div>
+<div class="header-actions">
+<button aria-pressed="false" class="pill readability-btn" id="readabilityBtn" title="본문과 표 글자를 한 단계 더 크게 표시합니다" type="button">글자 크게</button>
+<div aria-label="언어 선택" class="lang-switch"><button class="lang-btn active" data-lang="ko">한국어</button><button class="lang-btn" data-lang="en">English</button></div>
+</div>
+</div>
+</header>
+<div class="ko-screen" id="koScreen">
+<div class="layout">
+<aside class="sidebar">
+<div class="side-label">CONTENTS</div>
+<nav class="nav">
+<a class="active" href="#intro"><span class="nav-num">01</span><span>도입<span class="nav-en">Introduction</span></span></a>
+<a href="#landscape"><span class="nav-num">02</span><span>글로벌 AI 정책 동향<span class="nav-en">Global AI Policy Landscape</span></span></a>
+<a href="#frameworks"><span class="nav-num">03</span><span>AI 활용 프레임워크<span class="nav-en">AI Use Frameworks</span></span></a>
+<a class="nav-sub" href="#aias">3.1 AIAS</a><a class="nav-sub" href="#ucl">3.2 UCL</a><a class="nav-sub" href="#monash">3.3 Monash</a><a class="nav-sub" href="#sydney">3.4 University of Sydney</a>
+<a href="#policy"><span class="nav-num">04</span><span>과목별 AI 정책 설계<span class="nav-en">Designing Course AI Policies</span></span></a>
+<a href="#expectations"><span class="nav-num">05</span><span>AI 활용 기준 구체화<span class="nav-en">Clarifying AI Use Expectations</span></span></a>
+<a class="nav-sub" href="#disclosure">5.1 AI 활용 공개 및 기록</a><a class="nav-sub" href="#responsible">5.2 책임 있는 AI 활용 핵심 기준</a>
+<a href="#references"><span class="nav-num">06</span><span>참고자료<span class="nav-en">References</span></span></a>
+</nav>
+<div class="side-foot">가이드 내용을 웹 컴포넌트로 재구성한 한국어 웹 버전입니다. 표, 예시 문구 복사, 프레임워크 선택 기능을 웹 환경에 맞게 구성했습니다.</div>
+</aside>
+<main class="main">
+<section class="hero" id="top">
+<div class="hero-main"><div class="hero-kicker">Teaching &amp; Learning Reference</div><h1>KDIS AI GUIDE<br/>생성형 AI 활용 가이드</h1><div class="hero-sub">Generative AI Use Reference Guide</div><p>교수자가 학습목표와 평가목적에 맞게 생성형 AI의 역할을 설계하고, 학생이 AI를 학습을 보조하는 도구로 신중하게 활용하면서 자신의 판단과 책임을 유지하고 그 활용 과정을 투명하게 설명할 수 있도록 본 가이드에서 선정한 주요 대학의 공식 자료와 대표 프레임워크를 실무 중심으로 정리한 가이드입니다.</p></div><div class="hero-bars"><div></div><div></div></div>
+</section>
+<section class="section" id="intro">
+<div class="section-head"><div class="section-num">01 /</div><div><h2>도입</h2><div class="section-en">Introduction</div></div></div>
+<p class="lead">생성형 AI(Generative AI)의 확산은 대학의 수업, 과제, 평가, 학업윤리와 학생의 학습방식 전반에 영향을 주고 있습니다. 본 가이드에서 검토한 여러 대학은 전면적인 단일 기준만을 제시하기보다, 대학 차원의 정책·가이드와 함께 과목·평가 수준에서 AI 사용조건을 구체적으로 안내하는 자료를 제공하고 있습니다.</p>
+<p class="lead">KDI School의 과목과 평가는 학습목표와 특성이 서로 다르므로, 본 가이드는 교수자가 각 과목 및 평가 맥락에 맞는 AI 활용 기준을 설계하고 학생에게 명확히 안내할 수 있도록 지원하는 Teaching &amp; Learning reference입니다. 모든 과목에 동일한 AI 사용기준을 적용하기 위한 통일된 정책을 제시하기보다, 본 가이드에서 선정한 주요 대학의 공식 자료와 대표적인 AI 활용 프레임워크를 비교·정리하여 교수자의 판단과 설계를 지원합니다.</p>
+<div class="framing-box"><div class="framing-title">이 가이드가 지향하는 AI 활용</div><div class="framing-grid"><div><b>신중한 활용</b><span>AI가 학습과 사고를 보조하되 학생의 독립적인 판단을 대체하지 않도록 설계합니다.</span></div><div><b>투명한 활용</b><span>AI를 어디에 어떻게 활용했는지 필요한 범위에서 공개·설명·기록하도록 안내합니다.</span></div><div><b>책임 있는 활용</b><span>정확성, 출처, 개인정보, 지식재산권, 편향을 검토하고 최종 판단과 결과에 책임을 집니다.</span></div></div></div><div class="minor-title">가이드 구성</div>
+<div class="card-grid guide-cards">
+<article class="card"><span class="guide-card-no">02</span><strong>글로벌 AI 정책 동향</strong><small>Global AI Policy Landscape</small><p>본 가이드에서 선정한 주요 대학이 AI 활용기준을 어디에 두고 어떤 방식으로 안내하는지 비교합니다.</p></article>
+<article class="card"><span class="guide-card-no">03</span><strong>AI 활용 프레임워크</strong><small>AI Use Frameworks</small><p>AI를 얼마나 허용할지보다 학습목표와 평가목적에 맞게 AI의 역할을 어떻게 설계하고 전달할지에 초점을 두어 AIAS, UCL, Monash, University of Sydney의 공식 프레임워크를 비교합니다.</p></article>
+<article class="card"><span class="guide-card-no">04</span><strong>과목별 AI 정책 설계</strong><small>Designing Course AI Policies</small><p>교수자가 과목 및 평가 맥락에 맞는 AI 사용기준을 설계할 때 참고할 핵심 요소를 정리합니다.</p></article>
+<article class="card"><span class="guide-card-no">05</span><strong>AI 활용 기준 구체화</strong><small>Clarifying AI Use Expectations</small><p>AI 활용 과정의 투명성을 높이기 위한 공개·기록 기준과 신중하고 책임 있는 활용을 위한 핵심 기준을 구체화합니다.</p></article>
+<article class="card"><span class="guide-card-no">06</span><strong>참고자료</strong><small>References</small><p>가이드 작성에 참고한 공식 자료를 기관과 자료명 중심으로 제공합니다.</p></article>
+</div>
+</section>
+<section class="section" id="landscape">
+<div class="section-head"><div class="section-num">02 /</div><div><h2>글로벌 AI 정책 동향</h2><div class="section-en">Global AI Policy Landscape</div></div></div>
+<p class="lead">본 가이드에서 선정한 주요 대학의 공식 자료를 비교하면 AI 활용기준이 적용되는 수준과 학생에게 전달되는 방식이 서로 다릅니다. 아래 표는 검토한 공식 자료에서 확인된 대표적인 운영방식을 동일한 항목으로 정리한 것입니다. 이 비교는 하나의 모델을 KDI School에 그대로 적용하기보다, 교수자가 과목과 평가 목적에 맞는 접근을 선택할 수 있도록 다양한 운영방식을 확인하는 데 목적이 있습니다.</p>
+<div class="minor-title">검토 대학의 AI 활용 가이드라인 비교</div>
+<div class="table-wrap wide-table landscape-table"><table>
+<thead><tr><th>대학</th><th>주요 접근 방식</th><th>학생에게 전달되는 내용</th><th>적용 범위</th></tr></thead>
+<tbody>
+<tr><td class="td-title">Stanford University</td><td>과목별 AI 정책<span class="subline">Course AI Policy</span></td><td>과목의 AI 사용 목적과 허용·제한 기준을 수업계획서에 명시</td><td>과목 / 수업계획서<span class="subline">Course / Syllabus</span></td></tr>
+<tr><td class="td-title">Harvard University</td><td>AI 수업계획서 정책<span class="subline">AI Syllabus Policy</span></td><td>허용·비허용 AI 사용을 syllabus에 명시하고 수업·과제에서 재안내</td><td>과목 / 수업계획서<span class="subline">Course / Syllabus</span></td></tr>
+<tr><td class="td-title">Yale University</td><td>과목·과제별 AI 정책<span class="subline">Course &amp; Assignment Policies</span></td><td>과목 및 과제별로 AI 사용기준을 정하고 학습목표와 연결</td><td>과목 + 과제<span class="subline">Course + Assignment</span></td></tr>
+<tr><td class="td-title">UCL</td><td>생성형 AI 3개 범주<span class="subline">Three Categories of GenAI Use</span></td><td>각 평가에서 GenAI 사용이 허용되지 않는지, 보조적 또는 핵심적 역할을 하는지 안내</td><td>평가<span class="subline">Assessment</span></td></tr>
+<tr><td class="td-title">Monash University</td><td>AI 활용 안내문<span class="subline">AI Statements</span></td><td>평가별 AI 사용 가능 여부, 조건, 기록·acknowledgement 요구를 Moodle에 명시</td><td>평가 / LMS<span class="subline">Assessment / Moodle</span></td></tr>
+<tr><td class="td-title">University of Sydney</td><td>투 레인 평가 접근<span class="subline">Two-Lane Assessment Approach</span></td><td>Secure(Lane 1)와 Open(Lane 2) 평가를 교육과정 전체에서 배치</td><td>교육과정 + 평가<span class="subline">Program + Assessment</span></td></tr>
+<tr><td class="td-title">University of Oxford</td><td>안전하고 책임 있는 GenAI 활용 가이드<span class="subline">Safe and Responsible Use of GenAI</span></td><td>학생에게 GenAI를 안전하고 책임 있게 활용하기 위한 학생 지침 제공</td><td>대학 차원의 학생 가이드<span class="subline">Institutional Student Guidance</span></td></tr>
+<tr><td class="td-title">National University of Singapore (NUS)</td><td>AI 교수·학습 정책<span class="subline">Policy for Use of AI in Teaching and Learning</span></td><td>교수자와 학생의 AI 활용, 투명성, 과목·평가 적용을 대학 정책으로 안내</td><td>대학 + 과목<span class="subline">Institution + Course</span></td></tr>
+<tr><td class="td-title">Nanyang Technological University (NTU)</td><td>GenAI 교수·학습·평가 자료<span class="subline">Teaching, Learning &amp; Assessment with GenAI</span></td><td>초급·고급 사용자별 자료, 평가 정책·설계 및 활용사례 제공</td><td>대학 차원의 지원자료<span class="subline">Institutional Resources</span></td></tr>
+<tr><td class="td-title">The University of Hong Kong (HKU)</td><td>AI 교육 정책<span class="subline">Policy for AI in Education / GenAI Policy</span></td><td>교수·학습에서 GenAI 활용을 대학 정책과 윤리·학업윤리 기준에 연결</td><td>대학<span class="subline">Institution</span></td></tr>
+</tbody>
+</table></div>
+<div class="subhead"><div><h3>접근 방식 비교</h3></div></div>
+<div class="table-wrap wide-table landscape-table approach-table"><table><thead><tr><th>접근 방식</th><th>대표 사례</th><th>공식 자료에서 확인되는 운영 방식</th></tr></thead><tbody>
+<tr><td class="td-title">과목별 정책<span class="subline">Course-level Policy</span></td><td>Stanford, Harvard, Yale</td><td>교수자가 과목 또는 과제 맥락에 맞춰 AI 사용기준을 명시합니다.</td></tr>
+<tr><td class="td-title">평가별 분류·안내<span class="subline">Assessment-level Guidance</span></td><td>UCL, Monash</td><td>개별 평가에서 AI의 역할 또는 사용조건을 명확하게 전달합니다.</td></tr>
+<tr><td class="td-title">교육과정 수준 설계<span class="subline">Program-level Assessment</span></td><td>University of Sydney</td><td>여러 과목과 평가를 묶은 교육과정 전체에서 학습 검증과 AI 활용 평가를 함께 배치합니다.</td></tr>
+<tr><td class="td-title">대학 차원의 정책·가이드<span class="subline">Institution-wide Policy/Guidance</span></td><td>Oxford, NUS, NTU, HKU</td><td>대학 차원의 정책·가이드와 안전·책임 있는 활용 및 교수·학습·평가 지원자료를 제공합니다.</td></tr>
+</tbody></table></div>
+<div class="note"><b>핵심 포인트</b> 핵심적으로 다른 점은 “AI를 허용하느냐”만이 아닙니다. 학습목표와 평가목적에 맞게 AI의 역할을 어느 수준에서 설계하고, 학생의 독립적 판단·투명한 사용·최종 책임이 드러나도록 어떤 방식으로 전달하느냐가 중요합니다.</div>
+</section>
+<section class="section" id="frameworks">
+<div class="section-head"><div class="section-num">03 /</div><div><h2>프레임워크 비교</h2><div class="section-en">Framework Comparison</div></div></div>
+<p class="lead">아래 프레임워크는 AI 사용량의 많고 적음을 순서대로 평가하는 척도가 아닙니다. 각 프레임워크는 학습목표와 평가목적에 따라 AI가 어떤 역할을 해야 하는지 설계하고, 그 조건을 학생에게 명확하게 전달하기 위한 서로 다른 접근을 제공합니다. 따라서 프레임워크를 선택할 때에는 AI 활용 범위와 함께 학생의 독립적 사고, 투명한 활용, 결과에 대한 책임을 어떻게 확보할지도 함께 고려하는 것이 중요합니다.</p>
+<div class="table-wrap wide-table landscape-table framework-comparison-table"><table><thead><tr><th>비교 항목</th><th>AIAS</th><th>UCL</th><th>Monash</th><th>University of Sydney</th></tr></thead><tbody>
+<tr><td class="td-title">무엇을 해결하려는가?</td><td>평가과제에서 AI의 역할을 정하고 task를 재설계</td><td>각 평가에서 GenAI의 역할을 3개 Category로 명확히 구분</td><td>평가별 AI 사용조건을 학생에게 명확히 전달</td><td>교육과정 전체에서 학습 검증과 AI 활용 평가를 함께 설계</td></tr>
+<tr><td class="td-title">적용 단위</td><td>평가과제<br/>(Assessment Task)</td><td>평가<br/>(Assessment)</td><td>평가 / 과제<br/>(Assessment / Task)</td><td>교육과정 + 평가<br/>(Program + Assessment)</td></tr>
+<tr><td class="td-title">작동 방식</td><td>5개 non-hierarchical Level</td><td>3개 Category</td><td>AI Statements + 구체적 조건</td><td>Secure / Open Two-Lane</td></tr>
+<tr><td class="td-title">학생이 확인하는 것</td><td>해당 task의 AIAS Level과 요구사항</td><td>해당 assessment의 Category와 추가 조건</td><td>AI Statement 및 기록·acknowledgement 요구</td><td>각 assessment의 secure/open 조건과 AI 사용지침</td></tr>
+</tbody></table></div>
+<div class="minor-title">Syllabus Example 안내</div><div class="choice-left" style="padding:3px 8px 12px"><span class="dot"></span><div style="font-size:13px;color:#536f7e">본 가이드의 Syllabus 예시는 각 프레임워크 및 대학의 공식 가이드에서 제시하는 원칙과 내용을 바탕으로, KDI School에서 활용하기 쉽도록 재구성한 문구이며, 공식 가이드의 원문을 그대로 인용한 것은 아닙니다.</div></div>
+<div class="minor-title">어떤 프레임워크를 선택할까요?</div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>평가목적에 따라 AI의 역할과 학생의 책임을 5개 Level로 구체화하고 싶다면</span></div><a class="choice-link" href="#aias">→ 3.1 AIAS</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>각 평가에서 AI의 역할을 3개 Category로 명확하고 간단하게 전달하고 싶다면</span></div><a class="choice-link" href="#ucl">→ 3.2 UCL</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>평가별 AI 사용조건과 학생의 책임을 구체적인 Statement로 안내하고 싶다면</span></div><a class="choice-link" href="#monash">→ 3.3 Monash</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>교육과정 전체에서 독립적 학습 검증과 AI 활용 기회를 Secure/Open 두 경로로 함께 설계하고 싶다면</span></div><a class="choice-link" href="#sydney">→ 3.4 University of Sydney</a></div>
+<div class="quick-selector-bridge" aria-label="AI 평가방식 빠른 선택 도우미">
+<div class="quick-selector-qr">QR CODE<br/>공개 URL<br/>확정 후 교체</div>
+<div class="quick-selector-copy"><div class="quick-kicker">QUICK SELECTOR</div><h4>AI 평가방식 빠른 선택 도우미</h4><p>약 1–2분의 간단한 질문을 통해 평가목표와 AI의 역할을 정리하고, AIAS·UCL·Monash·University of Sydney에서는 이를 어떻게 구현할 수 있는지 확인해 보세요.</p></div>
+<div class="quick-selector-actions"><a class="quick-selector-open" href="KDIS_AI_Assessment_Quick_Selector.html" target="_blank" rel="noopener">도우미 열기 →</a></div>
+<div class="quick-selector-note">현재 버튼은 함께 제공되는 Quick Selector HTML을 직접 엽니다. 실제 배포 시에는 동일한 공개 URL을 버튼과 QR code에 연결하면 됩니다.</div>
+</div>
+<div class="subhead" id="aias"><span class="subno">3.1</span><h3>AI Assessment Scale (AIAS)</h3></div>
+<p class="lead">과목의 학습목표와 평가에서 AI가 수행할 역할을 고려하여 적절한 AIAS Level을 선택합니다. Level을 선택한 후 영문 Syllabus 문구를 과목 특성에 맞게 수정하여 활용할 수 있습니다.</p>
+<div class="table-wrap fit-table fit-aias"><table><thead><tr><th>Level</th><th>AI의 역할</th><th>선택 기준</th></tr></thead><tbody>
+<tr><td class="td-title">Level 1<br/>No AI</td><td>AI 사용 없음</td><td>학생의 독립적인 지식·이해·기술을 통제된 환경에서 직접 확인해야 하는 평가</td></tr>
+<tr><td class="td-title">Level 2<br/>AI Planning</td><td>계획·준비 단계에서 활용</td><td>브레인스토밍, 개요 작성, 초기 조사 등에는 AI를 활용하되 아이디어를 학생이 독립적으로 발전·정교화하는 평가</td></tr>
+<tr><td class="td-title">Level 3<br/>AI Collaboration</td><td>AI와 협업</td><td>초안 작성, 피드백, 개선 등 특정 과업에 AI를 활용하고 학생이 결과를 비판적으로 검토·수정하는 평가</td></tr>
+<tr><td class="td-title">Level 4<br/>Full AI</td><td>AI를 폭넓게 활용</td><td>과제의 모든 요소에서 AI 활용을 허용하거나 요구하며, 학생이 AI를 지시하고 비판적 사고를 보여주는 평가</td></tr>
+<tr><td class="td-title">Level 5<br/>AI Exploration</td><td>AI 활용방식 탐구</td><td>AI를 창의적으로 활용하여 새로운 접근·통찰·해결책을 탐색하는 과정 자체가 학습목표에 포함되는 평가</td></tr>
+</tbody></table></div>
+<div class="caption">※ AIAS는 단순한 “AI 허용량” 척도가 아니라 평가설계 프레임워크입니다. Level 선택은 학습성과, 과제 구조, 요구 evidence 및 평가기준과 함께 검토하는 것이 권장됩니다.</div>
+<div class="tabs visual-tabs cols-5" data-tabs="aias"><button class="tab framework-tab tone-1 active" data-target="aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
+<div class="panel active framework-panel" id="aias1"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 1: No AI</div><p class="example-copy">Generative AI tools may not be used in designated assessments. The work must be completed under the conditions specified by the instructor and demonstrate your own knowledge, understanding, and skills. Unless explicitly authorized, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="aias2"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 2: AI Planning</div><p class="example-copy">You may use generative AI for planning activities such as brainstorming, outlining, idea development, and initial research. Your final submission must show how you independently developed and refined those ideas. Follow the assessment instructions for any required disclosure or evidence of AI use, and remain responsible for the accuracy and academic integrity of your work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="aias3"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 3: AI Collaboration</div><p class="example-copy">You may use generative AI for designated tasks such as idea generation, drafting, feedback, refinement, and evaluation. You must critically evaluate and modify AI-generated content so that your own understanding and judgment remain evident. Follow the assessment instructions for disclosure or documentation of AI use, and remain responsible for the accuracy and academic integrity of your final work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="aias4"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 4: Full AI</div><p class="example-copy">You may use generative AI extensively in designated assessments, as permitted or directed in the assessment instructions. You are expected to direct AI purposefully, critically evaluate its outputs, and demonstrate your own critical thinking. Follow any disclosure or documentation requirements and remain responsible for the accuracy and academic integrity of the final submission.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="aias5"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 5: AI Exploration</div><p class="example-copy">In designated assessments, you are expected to use generative AI creatively to explore novel approaches, generate new insights, or develop innovative solutions. You may experiment with AI tools, methods, or workflows. Be prepared to explain and critically evaluate how AI contributed to your process and outcomes, including its limitations, and provide any required evidence of AI use.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">Level 1에서는 제한된 평가 조건을, Level 2에서는 AI가 허용되는 계획 단계와 최종 산출물의 경계를, Level 3에서는 AI 결과의 확인과 수정 및 필요한 disclosure/documentation 범위를 과제 안내에 명확히 제시해 주십시오. Level 4와 Level 5에서는 AI 활용 범위와 학생이 결과를 확인하는 과정을 명확히 하고, 공개·인정·기록·인용에 관한 안내가 필요한 경우 5.1을 참고해 주십시오.</div></div>
+<div class="subhead" id="ucl"><span class="subno">3.2</span><h3>UCL · Three Categories of GenAI Use</h3></div>
+<p class="lead">UCL의 3개 Category는 각 평가에서 GenAI가 어떤 역할을 할 수 있는지 교수자와 학생이 공동으로 이해하도록 돕는 assessment communication framework입니다. 과목의 학습목표와 평가방식에 맞는 Category를 선택하고, 필요한 경우 추가 조건을 함께 명시합니다.</p>
+<div class="table-wrap fit-table fit-ucl"><table><thead><tr><th>Category</th><th>AI의 역할</th><th>선택 기준</th></tr></thead><tbody>
+<tr><td class="td-title">CATEGORY 1<span class="subline">GenAI tools cannot be used</span></td><td>평가에서 사용하지 않음</td><td>평가 목적과 형식상 GenAI 사용이 적절하지 않거나 허용되지 않는 경우</td></tr>
+<tr><td class="td-title">CATEGORY 2<span class="subline">Assistive role</span></td><td>보조적 역할</td><td>학생이 저자성을 유지하면서 특정 과정·기술을 지원하는 도구로 제한적으로 활용하는 경우</td></tr>
+<tr><td class="td-title">CATEGORY 3<span class="subline">Integral role</span></td><td>핵심적 역할</td><td>GenAI의 효과적·비판적·책임 있는 활용 자체가 평가 수행과 학습성과의 중요한 일부인 경우</td></tr>
+</tbody></table></div>
+<div class="note">Category는 formal policy가 아니라 평가에서 허용되는 GenAI 사용을 설계·설명·소통하기 위한 resource입니다. 교수자는 Category를 지정한 뒤 추가 조건·제한·허용사항을 설정할 수 있으며, 해당 조건은 학생에게 명확히 안내해야 합니다. 개별 assessment instructions가 과목의 일반 안내보다 우선합니다.</div>
+<div class="tabs visual-tabs cols-3" data-tabs="ucl"><button class="tab framework-tab tone-1 active" data-target="ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="ucl-option-1"><p class="lead" style="margin-bottom:8px">GenAI 사용이 평가 목적에 적절하지 않거나 허용되지 않는 평가에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="ucl-option-2"><p class="lead" style="margin-bottom:8px">학생이 저자성을 유지하면서 GenAI를 제한적인 보조 도구로 활용하는 평가에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 2</div><p class="example-copy">You may use generative AI in a limited, critical, and responsible way to support designated assessments. Appropriate uses may include idea exploration, feedback, testing, language support, or other assistive tasks specified by the instructor. Generative AI must not complete the assessment on your behalf, and you remain the author of the submitted work. Follow all assessment-specific disclosure or acknowledgement requirements.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="ucl-option-3"><p class="lead" style="margin-bottom:8px">GenAI를 핵심 도구로 활용하고, 효과적·비판적·책임 있는 사용 자체를 평가하는 경우에 적합합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 3</div><p class="example-copy">Generative AI is an integral part of designated assessments in this course. You are expected to use relevant AI tools effectively, critically, and responsibly to complete the task and to demonstrate informed judgment about their outputs. Assessment instructions will specify the required AI activities, evidence, and acknowledgement. Your effective and responsible use of AI may form part of the assessment criteria.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">Category 1에서는 왜 AI 사용이 적절하지 않은지 교육적 이유를 설명해 주십시오. Category 2에서는 허용되는 보조활동의 범위를, Category 3에서는 학생이 수행해야 할 AI 활용과 평가기준을 구체적으로 안내해 주십시오. 공개·인정·기록·인용에 관한 안내가 필요한 경우 5.1을 참고해 주십시오.</div></div>
+<div class="subhead" id="monash"><span class="subno">3.3</span><h3>Monash University · AI Statements</h3></div>
+<p class="lead">Monash의 핵심은 하나의 단계형 기준을 적용하는 것이 아니라, 각 assessment에서 AI를 어디에서 어떻게 사용할 수 있는지 명확하게 안내하는 것입니다. 교수자는 공식 AI Statement 작성원칙을 기준으로 assessment별 허용 범위와 책임 있는 사용, 기록 및 acknowledgement 요구사항을 구체적으로 제시하며, 과목의 일반 정책과 assessment-specific statement가 다를 경우 무엇이 우선하는지도 명확히 해야 합니다.</p>
+<div class="table-wrap fit-table fit-monash"><table><thead><tr><th>교수자가 정할 항목</th><th>학생에게 안내할 내용</th></tr></thead><tbody>
+<tr><td class="td-title">WHY</td><td>이 평가에서 AI를 허용하거나 제한하는 교육적 이유</td></tr><tr><td class="td-title">WHAT</td><td>사용 가능한 AI 도구, 활동 및 과제 부분</td></tr><tr><td class="td-title">HOW</td><td>허용된 AI를 어떤 방식으로 활용하고 기록하고 acknowledge해야 하는지</td></tr><tr><td class="td-title">PRIORITY</td><td>과목의 일반 정책과 assessment-specific statement가 다를 경우 무엇이 우선하는지</td></tr>
+</tbody></table></div>
+<div class="tabs visual-tabs cols-3" data-tabs="monash"><button class="tab framework-tab tone-1 active" data-target="monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="monash-option-1"><p class="lead" style="margin-bottom:8px">학생의 독립적인 지식·기술을 확인하기 위해 AI 사용을 허용하지 않는 평가</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="monash-option-2"><p class="lead" style="margin-bottom:8px">AI를 특정 목적과 범위 안에서 허용하고 기록·acknowledgement를 요구하는 평가</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Permitted with Conditions</div><p class="example-copy">You may use generative AI only for the purposes identified in this assessment, such as brainstorming, feedback, language support, or other permitted tasks. You must remain the author of the submitted work, critically review AI-generated output, and document and acknowledge your AI use as instructed. Uses not explicitly permitted are not allowed.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="monash-option-3"><p class="lead" style="margin-bottom:8px">AI 활용 자체가 과제 수행의 중요한 일부이며 사용과정과 판단을 함께 평가하는 경우</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Expected / Integrated</div><p class="example-copy">Generative AI is an expected part of this assessment. Use AI tools in accordance with the assessment instructions, critically evaluate and adapt their outputs, and clearly document and acknowledge how AI contributed to your work. The assessment may evaluate both the quality of the final outcome and your responsible use of AI.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">평가별로 AI를 허용하거나 제한하는 교육적 이유와 사용 가능한 도구·활동·범위를 명확히 안내해 주십시오. AI 사용이 허용되는 경우에는 기록 및 acknowledgement 요구와 과목의 일반 정책보다 assessment-specific statement가 우선하는지 여부도 구체적으로 제시해 주십시오. 공개·인정·기록·인용에 관한 안내가 필요한 경우 5.1을 참고해 주십시오.</div></div>
+<div class="subhead" id="sydney"><span class="subno">3.4</span><h3>University of Sydney · Two-Lane Approach</h3></div>
+<p class="lead">University of Sydney의 Two-Lane Approach는 AI 허용수준을 구분하는 단순 scale이 아니라, 학습성과를 독립적으로 확인하는 평가와 실제 도구 활용 역량을 기르는 평가를 함께 설계하는 접근입니다. 이에 각 과목에서는 학습목표와 평가목적을 기준으로 Secure와 Open 방식을 조합하고, 허용되는 AI 도구와 사용범위, 기록 및 확인 방식을 syllabus와 assessment instructions에 명확히 안내해야 합니다.</p>
+<div class="table-wrap fit-table fit-sydney"><table><thead><tr><th>Lane</th><th>평가 역할</th><th>활용 방식</th><th>AI의 역할</th></tr></thead><tbody>
+<tr><td class="td-title">LANE 1<br/><span style="color:#3279bd">SECURE</span></td><td>학습 결과 평가</td><td>감독 조건에서 학생의 학습성과를 독립적으로 확인</td><td>AI 사용 여부는 examiner가 정하고 외부 지원을 제한</td></tr>
+<tr><td class="td-title">LANE 2<br/><span style="color:#00a79d">OPEN</span></td><td>학습을 위한 평가</td><td>실제 학습 조건에서 관련 도구를 활용하여 과제를 처리</td><td>필요한 경우 AI 도구 활용을 허용하고 지원</td></tr>
+</tbody></table></div>
+<div class="tabs visual-tabs cols-2" data-tabs="sydney"><button class="tab framework-tab tone-1 active" data-target="sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="sydney-option-1"><p class="lead" style="margin-bottom:8px">학생의 학습성과를 독립적으로 확인하는 평가에 사용합니다.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="panel framework-panel" id="sydney-option-2"><p class="lead" style="margin-bottom:8px">실제 문제 해결과 학습과정에서 관련 도구를 활용하는 평가에 사용합니다.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Open Assessment</div><p class="example-copy">This is an open assessment. You may use relevant tools, including generative AI where appropriate, to support your work in accordance with the assessment instructions. You are expected to use these tools responsibly, critically evaluate their outputs, and meet any disclosure, acknowledgement, or documentation requirements specified for the assessment.</p><div class="example-actions"><button class="copy-btn">문구 복사</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">교수자 확인</div><div class="faculty-text">Lane 1에서는 어떤 학습성과를 독립적으로 확인할지, Lane 2에서는 어떤 도구 활용을 허용하고 지원할지 정해 주십시오. 한 과목 안에서도 assessment별로 서로 다른 Lane을 적용할 수 있습니다. 공개·인정·기록·인용에 관한 안내가 필요한 경우 5.1을 참고해 주십시오.</div></div>
+</section>
+<section class="section" id="policy">
+<div class="section-head"><div class="section-num">04 /</div><div><h2>과목별 AI 정책 설계</h2><div class="section-en">Designing Course AI Policies</div></div></div>
+<p class="lead">본 가이드는 교수자가 과목 및 평가의 특성에 맞게 AI 활용 기준을 구체화할 수 있도록 지원합니다. 이때 학생이 실제 과제 수행 과정에서 기준을 판단할 수 있도록 적용 범위, 허용·제한 활동, 공개·기록 요구, 학생의 책임과 예외사항을 명확히 안내하는 것이 중요합니다. Stanford, Harvard, Yale 등의 공식 자료에서도 교수자가 자신의 과목 또는 과제 맥락에 맞는 AI 사용기준을 제시하고, 이를 Syllabus뿐 아니라 과제 안내와 수업 중 설명 등 필요한 시점에 다시 안내하도록 지원합니다.</p>
+<div class="subhead"><span class="subno">4.1</span><h3>과목 AI 정책을 설계할 때 확인할 항목</h3></div>
+<div class="table-wrap fit-table fit-policy-elements"><table><thead><tr><th>구성 항목</th><th>안내 내용</th></tr></thead><tbody>
+<tr><td class="td-title">적용 범위<span class="subline">Scope</span></td><td>정책이 과목 전체에 적용되는지, 특정 과제와 활동에만 적용되는지 명확히 표시</td></tr>
+<tr><td class="td-title">허용 / 제한되는 활동<span class="subline">Permitted / Restricted Use</span></td><td>아이디어 생성, 조사, 코딩, 번역, 교정, 초안 작성 등 어떤 활동이 가능한지 구체적으로 설명</td></tr>
+<tr><td class="td-title">교육적 이유<span class="subline">Rationale</span></td><td>AI를 허용하거나 제한하는 이유를 학습목표와 과제의 목적에 연결하여 설명</td></tr>
+<tr><td class="td-title">공개 / 기록 요구<span class="subline">Disclosure / Documentation</span></td><td>AI를 사용한 경우 무엇을 어떻게 공개하거나 기록해야 하는지 안내</td></tr>
+<tr><td class="td-title">학생의 책임<span class="subline">Student Responsibility</span></td><td>AI output의 정확성, 최종 제출물, 학업윤리 준수에 대한 학생의 책임을 명확히 안내</td></tr>
+<tr><td class="td-title">개인정보 / 자료<span class="subline">Privacy / Data</span></td><td>민감정보, 개인정보, 비공개 자료 등을 외부 AI 도구에 입력할 때의 제한 안내</td></tr>
+<tr><td class="td-title">안내 위치<span class="subline">Communication</span></td><td>Syllabus, LMS, assessment brief, 수업 중 설명 등 학생이 기준을 확인할 위치를 제시</td></tr>
+<tr><td class="td-title">특별한 경우 / 우선순위<span class="subline">Exceptions / Priority</span></td><td>개별 평가 안내가 과목의 기본 AI 정책과 다른 경우, 해당 평가에 적용되는 기준과 우선순위를 명확히 안내</td></tr>
+</tbody></table></div>
+<div class="subhead"><span class="subno">4.2</span><h3>학생에게 AI 기준을 전달하는 위치</h3></div>
+<div class="table-wrap fit-table fit-policy-location"><table><thead><tr><th>위치</th><th>역할</th></tr></thead><tbody>
+<tr><td class="td-title">수업계획서 (Syllabus)</td><td>최신 정책, 평가별 세부조건, AI Statement 등 학생이 반복적으로 확인할 내용을 제공</td></tr>
+<tr><td class="td-title">LMS</td><td>최신 공지, 관련 자료, 자주 하는 질문 등 수업 중 수시로 확인하는 안내를 제공</td></tr>
+<tr><td class="td-title">과제 안내</td><td>해당 과제에 실제로 적용되는 AI 사용범위, 제한, 기록 요건과 과목 기본 정책과 다른 경우의 적용 기준을 명시</td></tr>
+<tr><td class="td-title">수업 중 안내</td><td>과제 시작 전 또는 마감 전 AI 사용조건을 설명하고 학생의 질문을 받을 수 있도록 안내</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="expectations">
+<div class="section-head"><div class="section-num">05 /</div><div><h2>AI 활용 기준 구체화</h2><div class="section-en">Clarifying AI Use Expectations</div></div></div>
+<p class="lead">과목 및 평가별 AI 정책을 정한 뒤에는 허용 범위를 제시하는 데서 그치지 않고, 학생이 AI를 어떻게 신중하게 활용하고 그 사용 과정을 어떻게 투명하게 설명하며 최종 결과에 어떤 책임을 져야 하는지까지 구체적으로 안내할 필요가 있습니다.</p>
+<div class="subhead" id="disclosure"><span class="subno">5.1</span><h3>AI 활용 공개 및 기록</h3></div>
+<p class="lead">AI 활용의 투명성을 확보하려면 학생이 어떤 도구를 어떤 목적으로 사용했는지, AI가 작업에 어떻게 기여했는지, 필요한 경우 어떤 기록을 남겨야 하는지를 과제 성격에 맞게 안내하는 것이 중요합니다. 프레임워크별 Syllabus Examples를 기본 문구로 사용하되 필요한 항목만 선택하여 함께 사용할 수 있으며, 모든 문구를 일괄적으로 요구할 필요는 없습니다.</p>
+<div class="table-wrap disclosure-table fit-table fit-disclosure"><table><thead><tr><th>추가 안내가 필요한 경우</th><th>바로 추가할 수 있는 문구</th></tr></thead><tbody>
+<tr><td><span class="label">DISCLOSURE</span><b>AI 사용 사실과 범위를 표시할 때</b></td><td class="copy-cell">If you use generative AI, identify the tool used and clearly disclose the purpose and extent of its use.</td></tr>
+<tr><td><span class="label">ACKNOWLEDGEMENT</span><b>AI가 작업에 기여한 방식을 설명할 때</b></td><td class="copy-cell">Briefly explain how generative AI contributed to the development of your work and how you reviewed or modified its output.</td></tr>
+<tr><td><span class="label">DOCUMENTATION</span><b>AI 활용 과정 자료를 보관 및 제출하게 할 때</b></td><td class="copy-cell">Retain relevant prompts, outputs, and revision records, and submit them if requested.</td></tr>
+<tr><td><span class="label">CITATION / REFERENCING</span><b>실제 참고한 원출처 표시를 요구할 때</b></td><td class="copy-cell">Cite the original sources used in your work in accordance with the required citation style. AI-generated references must be verified before use.</td></tr>
+</tbody></table></div>
+<div class="subhead" id="responsible"><span class="subno">5.2</span><h3>책임 있는 AI 활용을 위한 핵심 기준</h3></div>
+<p class="lead">생성형 AI를 신중하고 책임 있게 활용한다는 것은 단순히 허용된 도구를 사용하는 것만을 의미하지 않습니다. 본 가이드에서 검토한 대학의 공식 자료에서는 AI output을 그대로 수용하지 않고 정확성과 편향을 비판적으로 검토하며, 개인정보·데이터와 지식재산권을 보호하고, 최종 판단과 제출물에 대한 책임을 사용자가 유지하도록 강조합니다. 아래 항목은 본 가이드에서 검토한 대학의 공식 자료를 바탕으로 책임 있는 AI 활용과 관련된 주요 요소를 정리한 것입니다.</p>
+<div class="responsible-grid">
+<article class="resp-card"><div class="resp-key">정확성 확인<small>Accuracy &amp; Verification</small></div><div class="resp-content"><p>GenAI output은 부정확하거나 존재하지 않는 정보·출처를 생성할 수 있으므로 사실, 계산, 인용, 참고문헌을 직접 확인</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Verify the accuracy of AI-generated content, calculations, citations, and sources before use.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">학업윤리<small>Academic Integrity</small></div><div class="resp-content"><p>과목과 평가에서 정한 AI 사용조건을 준수하고, AI가 생성한 작업을 자신의 독립적 작업으로 잘못 제시하지 않음</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Follow the AI-use conditions for the course and assessment, and do not present AI-generated work as your own.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">투명성<small>Transparency</small></div><div class="resp-content"><p>AI 사용이 허용된 경우 과목·평가에서 요구하는 방식에 따라 사용 사실과 과정을 공개·기록</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Disclose and document your use of AI in the manner required by the course or assessment.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">개인정보·데이터 보호<small>Privacy &amp; Data Protection</small></div><div class="resp-content"><p>학생정보, 민감정보, 기밀자료 등을 허가되지 않은 외부 AI 서비스에 입력하지 않도록 주의</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Do not enter personal, sensitive, or confidential information into unapproved AI tools.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">지식재산권<small>Intellectual Property</small></div><div class="resp-content"><p>서적·보호자료, 타인의 작업물, 비공개 수업·평가·연구자료를 AI 도구에 입력하거나 AI output을 사용할 때 관련 권리와 제한을 확인</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Respect copyright and ownership, and do not upload or reuse protected materials without permission.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">편향과 비판적 판단<small>Bias &amp; Critical Evaluation</small></div><div class="resp-content"><p>AI output에 포함될 수 있는 편향, 누락, 과도한 일반화를 비판적으로 검토</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Critically evaluate AI-generated content for bias, omissions, and unsupported generalizations.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">최종 책임<small>Human Responsibility</small></div><div class="resp-content"><p>AI를 활용하더라도 최종 판단과 제출물의 정확성·적절성에 대한 책임은 사용자에게 있음</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>You remain responsible for the accuracy, appropriateness, and final judgment of all submitted work.</span></div></div></article>
+</div>
+</section>
+<section class="section" id="references">
+<div class="section-head"><div class="section-num">06 /</div><div><h2>참고자료</h2><div class="section-en">References</div></div></div>
+<p class="lead">아래 자료는 본 가이드에서 직접 참고한 대학·기관의 공식 페이지입니다. 생성형 AI 관련 정책과 안내는 빠르게 변경될 수 있으므로 실제 적용 전 최신 버전을 다시 확인해 주시기 바랍니다.</p><div class="ref-stats">11개 기관·프레임워크 · 공식 자료 16건</div><div class="ref-groups"><section class="ref-group"><div class="ref-group-head"><div class="ref-org">AI Assessment Scale (AIAS)</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">The AI Assessment Scale (AIAS) 2.1</div><a href="https://aiassessmentscale.com/" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Stanford University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Creating your course policy on AI - Stanford Teaching Commons</div><a href="https://teachingcommons.stanford.edu/teaching-guides/artificial-intelligence-teaching-guide/creating-your-course-policy-ai" rel="noopener" target="_blank">공식 자료 ↗</a></div><div class="ref-resource"><div class="ref-title">Analyzing the implications of AI for your course</div><a href="https://teachingcommons.stanford.edu/teaching-guides/artificial-intelligence-teaching-guide/analyzing-implications-ai-your-course" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Harvard University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Syllabus Policies - Derek Bok Center</div><a href="https://bokcenter.harvard.edu/ai-syllabus-policies" rel="noopener" target="_blank">공식 자료 ↗</a></div><div class="ref-resource"><div class="ref-title">AI Literacy & Ethics - Derek Bok Center</div><a href="https://bokcenter.harvard.edu/ai-literacy-and-ethics" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Yale University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Guidance for Teachers - Poorvu Center</div><a href="https://poorvucenter.yale.edu/teaching/teaching-resource-library/ai-guidance-for-teachers" rel="noopener" target="_blank">공식 자료 ↗</a></div><div class="ref-resource"><div class="ref-title">AI Course & Assignment Design - Poorvu Center</div><a href="https://poorvucenter.yale.edu/teaching/teaching-resource-library/ai-guidance-for-teachers/ai-course-assignment-design" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">UCL</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Three Categories of GenAI Use in Assessment</div><a href="https://www.ucl.ac.uk/teaching-learning/generative-ai-hub/three-categories-genai-use-assessment" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Monash University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Statements - TeachHQ</div><a href="https://www.monash.edu/learning-teaching/TeachHQ/Teaching-practices/artificial-intelligence/AI-statements" rel="noopener" target="_blank">공식 자료 ↗</a></div><div class="ref-resource"><div class="ref-title">Acknowledging the Use of AI</div><a href="https://www.monash.edu/student-academic-success/ai-hub/acknowledging-the-use-of-ai" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">University of Sydney</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Program Level Assessment Design and the Two-Lane Approach</div><a href="https://educational-innovation.sydney.edu.au/teaching%40sydney/program-level-assessment-two-lane/" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">University of Oxford</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Guidance on Safe and Responsible Use of GenAI</div><a href="https://www.ox.ac.uk/students/life/it/genai-tools/guidance-on-safe-and-responsible-use-of-genai" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">National University of Singapore</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Policy for Use of AI in Teaching and Learning</div><a href="https://ctlt.nus.edu.sg/wp-content/uploads/2026/04/Policy-for-Use-of-AI-in-Teaching-and-Learning.pdf" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Nanyang Technological University</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Teaching, Learning & Assessment with GenAI</div><a href="https://www.ntu.edu.sg/education/inspire/teaching-learning-assessment-with-genai" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">The University of Hong Kong</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Policy on Use of Generative Artificial Intelligence for Teaching and Learning</div><a href="https://tl.hku.hk/2023/10/policy-on-use-of-generative-artificial-intelligence-for-teaching-and-learning/" rel="noopener" target="_blank">공식 자료 ↗</a></div><div class="ref-resource"><div class="ref-title">Guidance for Ethical Use of AI / Core Principles</div><a href="https://talic.hku.hk/innovation/ai-ethics/" rel="noopener" target="_blank">공식 자료 ↗</a></div></div></section></div><div class="note"><b>문서 성격</b> 본 자료는 공식 대학 자료를 통합·비교하여 참고하기 쉽게 정리한 Reference Guide입니다. 각 대학의 세부 규정이 상충하거나 업데이트된 경우 해당 대학의 최신 공식 문서를 우선합니다.</div>
+
+</section>
+</main>
+</div>
+</div>
+<div class="en-screen" id="enScreen">
+<div class="layout">
+<aside class="sidebar">
+<div class="side-label">CONTENTS</div>
+<nav class="nav">
+<a class="active" href="#en-intro"><span class="nav-num">01</span><span>Introduction<span class="nav-en">Introduction</span></span></a>
+<a href="#en-landscape"><span class="nav-num">02</span><span>Global AI Policy Landscape<span class="nav-en">Global AI Policy Landscape</span></span></a>
+<a href="#en-frameworks"><span class="nav-num">03</span><span>AI Use Frameworks<span class="nav-en">AI Use Frameworks</span></span></a>
+<a class="nav-sub" href="#en-aias">3.1 AIAS</a><a class="nav-sub" href="#en-ucl">3.2 UCL</a><a class="nav-sub" href="#en-monash">3.3 Monash</a><a class="nav-sub" href="#en-sydney">3.4 University of Sydney</a>
+<a href="#en-policy"><span class="nav-num">04</span><span>Designing Course AI Policies<span class="nav-en">Designing Course AI Policies</span></span></a>
+<a href="#en-expectations"><span class="nav-num">05</span><span>Clarifying AI Use Expectations<span class="nav-en">Clarifying AI Use Expectations</span></span></a>
+<a class="nav-sub" href="#en-disclosure">5.1 AI Use Disclosure and Documentation</a><a class="nav-sub" href="#en-responsible">5.2 Key Principles for Responsible AI Use</a>
+<a href="#en-references"><span class="nav-num">06</span><span>References<span class="nav-en">References</span></span></a>
+</nav>
+<div class="side-foot">This web edition restructures the guide as interactive web components. Tables, copy-ready syllabus language, and framework selection tools are optimized for web use.</div>
+</aside>
+<main class="main">
+<section class="hero" id="en-top">
+<div class="hero-main"><div class="hero-kicker">Teaching &amp; Learning Reference</div><h1>KDIS AI GUIDE<br/>Generative AI Use Guide</h1><div class="hero-sub">Generative AI Use Reference Guide</div><p>A practical reference that synthesizes official resources from selected leading universities and the AI-use frameworks featured here to help instructors define an appropriate role for generative AI in relation to learning outcomes and assessment purposes, while supporting prudent use, transparent use, and continued student responsibility.</p></div><div class="hero-bars"><div></div><div></div></div>
+</section>
+<section class="section" id="en-intro">
+<div class="section-head"><div class="section-num">01 /</div><div><h2>Introduction</h2><div class="section-en">Introduction</div></div></div>
+<p class="lead">The rapid adoption of generative AI is affecting teaching, assignments, assessment, academic integrity, and how students learn across higher education. The selected leading universities reviewed in this guide use a range of approaches, including institution-wide policies or guidance alongside more specific expectations at the course and assessment levels.</p>
+<p class="lead">KDI School courses and assessments vary in their learning outcomes and characteristics. This guide is therefore designed as a Teaching &amp; Learning reference to support instructors in developing and communicating AI-use expectations appropriate to each course and assessment context. Rather than prescribing one uniform AI-use rule for every course, it compares official resources from selected leading universities and the AI-use frameworks featured here to support instructor judgment and course design.</p>
+<div class="framing-box"><div class="framing-title">How this guide frames AI use</div><div class="framing-grid"><div><b>Prudent use</b><span>Use AI to support learning and thinking without allowing it to replace students’ independent judgment.</span></div><div><b>Transparent use</b><span>Disclose, explain, and document AI use when required so that its contribution is visible.</span></div><div><b>Responsible use</b><span>Check accuracy, sources, privacy, intellectual property, and bias, and remain responsible for final judgments and outcomes.</span></div></div></div><div class="minor-title">Guide Structure</div>
+<div class="card-grid guide-cards">
+<article class="card"><span class="guide-card-no">02</span><strong>Global AI Policy Landscape</strong><small>Global AI Policy Landscape</small><p>Compares where selected leading universities set AI expectations and how those expectations are communicated.</p></article>
+<article class="card"><span class="guide-card-no">03</span><strong>AI Use Frameworks</strong><small>AI Use Frameworks</small><p>Compares the official AIAS, UCL, Monash, and University of Sydney frameworks with a focus on how each helps define and communicate AI’s role in learning and assessment rather than simply how much AI is allowed.</p></article>
+<article class="card"><span class="guide-card-no">04</span><strong>Designing Course AI Policies</strong><small>Designing Course AI Policies</small><p>Identifies key elements instructors can use when designing AI-use expectations for a specific course or assessment context.</p></article>
+<article class="card"><span class="guide-card-no">05</span><strong>Clarifying AI Use Expectations</strong><small>Clarifying AI Use Expectations</small><p>Clarifies expectations for transparent disclosure and documentation, together with core principles for prudent and responsible AI use.</p></article>
+<article class="card"><span class="guide-card-no">06</span><strong>References</strong><small>References</small><p>Provides the official institutional resources used in preparing this guide.</p></article>
+</div>
+</section>
+<section class="section" id="en-landscape">
+<div class="section-head"><div class="section-num">02 /</div><div><h2>Global AI Policy Landscape</h2><div class="section-en">Global AI Policy Landscape</div></div></div>
+<p class="lead">Official university guidance differs both in the level at which AI expectations are applied and in how those expectations are communicated to students. The table below compares representative approaches using a common set of categories. The purpose is not to import one model wholesale into KDI School, but to show a range of options instructors can draw on when selecting an approach appropriate to their course and assessment purposes.</p>
+<div class="minor-title">Comparison of AI Use Guidance at Selected Leading Universities</div>
+<div class="table-wrap wide-table landscape-table"><table>
+<thead><tr><th>Institution</th><th>Primary Approach</th><th>What Students Are Told</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td class="td-title">Stanford University</td><td>Course AI Policy<span class="subline">Course AI Policy</span></td><td>States the purpose of AI use and permitted/restricted uses in the syllabus.</td><td>Course / Syllabus<span class="subline">Course / Syllabus</span></td></tr>
+<tr><td class="td-title">Harvard University</td><td>AI Syllabus Policy<span class="subline">AI Syllabus Policy</span></td><td>States permitted and prohibited AI use in the syllabus and reiterates it in class and assignment guidance.</td><td>Course / Syllabus<span class="subline">Course / Syllabus</span></td></tr>
+<tr><td class="td-title">Yale University</td><td>Course &amp; Assignment AI Policy<span class="subline">Course &amp; Assignment Policies</span></td><td>Sets AI-use expectations by course and assignment and connects them to learning objectives.</td><td>Course + Assignment<span class="subline">Course + Assignment</span></td></tr>
+<tr><td class="td-title">UCL</td><td>Three Categories of GenAI Use<span class="subline">Three Categories of GenAI Use</span></td><td>Clarifies whether GenAI is not permitted, plays an assistive role, or is integral to each assessment.</td><td>Assessment<span class="subline">Assessment</span></td></tr>
+<tr><td class="td-title">Monash University</td><td>AI Statements<span class="subline">AI Statements</span></td><td>Specifies permitted use, conditions, documentation, and acknowledgement requirements for each assessment in Moodle.</td><td>Assessment / LMS<span class="subline">Assessment / Moodle</span></td></tr>
+<tr><td class="td-title">University of Sydney</td><td>Two-Lane Assessment Approach<span class="subline">Two-Lane Assessment Approach</span></td><td>Distributes Secure (Lane 1) and Open (Lane 2) assessments across the program.</td><td>Program + Assessment<span class="subline">Program + Assessment</span></td></tr>
+<tr><td class="td-title">University of Oxford</td><td>Safe and Responsible Use of GenAI Guidance<span class="subline">Safe and Responsible Use of GenAI</span></td><td>Provides student guidance for safe and responsible use of GenAI.</td><td>Institution-wide Student Guidance<span class="subline">Institutional Student Guidance</span></td></tr>
+<tr><td class="td-title">National University of Singapore (NUS)</td><td>AI Teaching and Learning Policy<span class="subline">Policy for Use of AI in Teaching and Learning</span></td><td>Sets institution-wide expectations for instructor and student AI use, transparency, and application to courses and assessments.</td><td>Institution + Course<span class="subline">Institution + Course</span></td></tr>
+<tr><td class="td-title">Nanyang Technological University (NTU)</td><td>GenAI Teaching, Learning &amp; Assessment Resources<span class="subline">Teaching, Learning &amp; Assessment with GenAI</span></td><td>Provides resources for different levels of users, including assessment policy, design, and examples of practice.</td><td>Institution-wide Support Resources<span class="subline">Institutional Resources</span></td></tr>
+<tr><td class="td-title">The University of Hong Kong (HKU)</td><td>AI in Education Policy<span class="subline">Policy for AI in Education / GenAI Policy</span></td><td>Connects GenAI use in teaching and learning with institutional policy, ethics, and academic integrity.</td><td>Institution<span class="subline">Institution</span></td></tr>
+</tbody>
+</table></div>
+<div class="subhead"><div><h3>Comparison of Approaches</h3></div></div>
+<div class="table-wrap wide-table landscape-table approach-table"><table><thead><tr><th>Approach</th><th>Representative Examples</th><th>Implementation Reflected in Official Guidance</th></tr></thead><tbody>
+<tr><td class="td-title">Course-level Policy<span class="subline">Course-level Policy</span></td><td>Stanford, Harvard, Yale</td><td>Instructors specify AI-use expectations appropriate to the course or assignment context.</td></tr>
+<tr><td class="td-title">Assessment-level Classification and Guidance<span class="subline">Assessment-level Guidance</span></td><td>UCL, Monash</td><td>The role of AI or the conditions for its use are communicated clearly for each assessment.</td></tr>
+<tr><td class="td-title">Program-level Assessment Design<span class="subline">Program-level Assessment</span></td><td>University of Sydney</td><td>Across a program, assessments are designed to combine independent verification of learning with opportunities to use AI.</td></tr>
+<tr><td class="td-title">Institution-wide Policy and Guidance<span class="subline">Institution-wide Policy/Guidance</span></td><td>Oxford, NUS, NTU, HKU</td><td>Institution-wide policies and guidance are accompanied by resources for safe and responsible use, teaching, learning, and assessment.</td></tr>
+</tbody></table></div>
+<div class="note"><b>Key Point</b> The key difference is not simply whether AI is allowed. What matters is where AI’s role is defined—course, assessment, program, or institution—and how expectations are communicated so that students’ independent judgment, transparent use, and responsibility for final work remain visible.</div>
+</section>
+<section class="section" id="en-frameworks">
+<div class="section-head"><div class="section-num">03 /</div><div><h2>Framework Comparison</h2><div class="section-en">Framework Comparison</div></div></div>
+<p class="lead">The frameworks below are not a simple progression from less AI use to more AI use. Each offers a different way to define AI’s role in relation to learning outcomes and assessment purposes and to communicate those conditions clearly to students. When selecting a framework, consider not only the permitted scope of AI use but also how the design will preserve independent thinking, make AI use transparent, and maintain student responsibility for the final work.</p>
+<div class="table-wrap wide-table landscape-table framework-comparison-table"><table><thead><tr><th>Comparison Item</th><th>AIAS</th><th>UCL</th><th>Monash</th><th>University of Sydney</th></tr></thead><tbody>
+<tr><td class="td-title">What problem does it address?</td><td>Defines AI’s role in an assessment task and supports task redesign.</td><td>Clearly classifies GenAI’s role in each assessment into three categories.</td><td>Communicates assessment-specific conditions for AI use clearly to students.</td><td>Designs a program-wide mix of assessments that verify learning and develop AI-enabled practice.</td></tr>
+<tr><td class="td-title">Unit of Application</td><td>Assessment Task<br/>(Assessment Task)</td><td>Assessment<br/>(Assessment)</td><td>Assessment / Task<br/>(Assessment / Task)</td><td>Program + Assessment<br/>(Program + Assessment)</td></tr>
+<tr><td class="td-title">How It Works</td><td>Five non-hierarchical levels</td><td>Three categories</td><td>AI statements + specific conditions</td><td>Secure / Open Two-Lane</td></tr>
+<tr><td class="td-title">What Students Check</td><td>The AIAS level and requirements for the task.</td><td>The category and any additional conditions for the assessment.</td><td>The AI statement plus documentation and acknowledgement requirements.</td><td>Secure/Open conditions and AI-use instructions for each assessment.</td></tr>
+</tbody></table></div>
+<div class="minor-title">About the Syllabus Examples</div><div class="choice-left" style="padding:3px 8px 12px"><span class="dot"></span><div style="font-size:13px;color:#536f7e">The syllabus examples in this guide are adapted from principles and content presented in official framework and university guidance for practical use at KDI School. They are not verbatim quotations from the original sources.</div></div>
+<div class="minor-title">Which Framework Should You Choose?</div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>If you want to define AI’s role and student responsibility across five Levels for individual assessment tasks</span></div><a class="choice-link" href="#en-aias">→ 3.1 AIAS</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>If you want to communicate AI’s role in each assessment clearly through three Categories</span></div><a class="choice-link" href="#en-ucl">→ 3.2 UCL</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>If you want to communicate assessment-specific AI conditions and student responsibilities through clear Statements</span></div><a class="choice-link" href="#en-monash">→ 3.3 Monash</a></div>
+<div class="choice-row"><div class="choice-left"><span class="dot"></span><span>If you want to design a program-wide balance between independent verification of learning and AI-enabled practice through Secure and Open pathways</span></div><a class="choice-link" href="#en-sydney">→ 3.4 University of Sydney</a></div>
+<div class="quick-selector-bridge" aria-label="AI Assessment Quick Selector">
+<div class="quick-selector-qr">QR CODE<br/>Replace after<br/>public URL is set</div>
+<div class="quick-selector-copy"><div class="quick-kicker">QUICK SELECTOR</div><h4>AI Assessment Quick Selector</h4><p>Answer a few questions in about 1–2 minutes to clarify your assessment purpose and the role of AI, then see how that direction can be implemented through AIAS, UCL, Monash, and the University of Sydney approaches.</p></div>
+<div class="quick-selector-actions"><a class="quick-selector-open" href="KDIS_AI_Assessment_Quick_Selector.html" target="_blank" rel="noopener">Open Selector →</a></div>
+<div class="quick-selector-note">For this local package, the button opens the included Quick Selector HTML directly. Once a public URL is available, the same URL should be used for both the button and the QR code.</div>
+</div>
+<div class="subhead" id="en-aias"><span class="subno">3.1</span><h3>AI Assessment Scale (AIAS)</h3></div>
+<p class="lead">Select an appropriate AIAS level based on the course learning outcomes and the role AI should play in the assessment. After selecting a level, adapt the sample syllabus language to the specific course context.</p>
+<div class="table-wrap fit-table fit-aias"><table><thead><tr><th>Level</th><th>Role of AI</th><th>Selection Criteria</th></tr></thead><tbody>
+<tr><td class="td-title">Level 1<br/>No AI</td><td>No AI Use</td><td>Assessments that must directly verify students’ independent knowledge, understanding, or skills in a controlled setting.</td></tr>
+<tr><td class="td-title">Level 2<br/>AI Planning</td><td>Use in Planning and Preparation</td><td>Assessments where AI may support brainstorming, outlining, or initial research, while students independently develop and refine their ideas.</td></tr>
+<tr><td class="td-title">Level 3<br/>AI Collaboration</td><td>Collaborate with AI</td><td>Assessments where AI may be used for specific activities such as drafting, feedback, or revision, with students critically reviewing and modifying the results.</td></tr>
+<tr><td class="td-title">Level 4<br/>Full AI</td><td>Extensive AI Use</td><td>Assessments that permit or require AI across all components, with students directing AI use and demonstrating critical thinking.</td></tr>
+<tr><td class="td-title">Level 5<br/>AI Exploration</td><td>Explore AI Use</td><td>Assessments in which creatively exploring new approaches, insights, or solutions through AI use is itself part of the learning objective.</td></tr>
+</tbody></table></div>
+<div class="caption">Note: AIAS is not simply a scale of how much AI is permitted; it is an assessment-design framework. Level selection should be considered together with learning outcomes, task structure, required evidence, and assessment criteria.</div>
+<div class="tabs visual-tabs cols-5" data-tabs="en-aias"><button class="tab framework-tab tone-1 active" data-target="en-aias1" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">1</span><span class="tab-sub">No AI</span></button><button class="tab framework-tab tone-2" data-target="en-aias2" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">2</span><span class="tab-sub">AI Planning</span></button><button class="tab framework-tab tone-3" data-target="en-aias3" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">3</span><span class="tab-sub">AI Collaboration</span></button><button class="tab framework-tab tone-4" data-target="en-aias4" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">4</span><span class="tab-sub">Full AI</span></button><button class="tab framework-tab tone-5" data-target="en-aias5" type="button"><span class="tab-kicker">LEVEL</span><span class="tab-main">5</span><span class="tab-sub">AI Exploration</span></button></div>
+<div class="panel active framework-panel" id="en-aias1"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 1: No AI</div><p class="example-copy">Generative AI tools may not be used in designated assessments. The work must be completed under the conditions specified by the instructor and demonstrate your own knowledge, understanding, and skills. Unless explicitly authorized, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-aias2"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 2: AI Planning</div><p class="example-copy">You may use generative AI for planning activities such as brainstorming, outlining, idea development, and initial research. Your final submission must show how you independently developed and refined those ideas. Follow the assessment instructions for any required disclosure or evidence of AI use, and remain responsible for the accuracy and academic integrity of your work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-aias3"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 3: AI Collaboration</div><p class="example-copy">You may use generative AI for designated tasks such as idea generation, drafting, feedback, refinement, and evaluation. You must critically evaluate and modify AI-generated content so that your own understanding and judgment remain evident. Follow the assessment instructions for disclosure or documentation of AI use, and remain responsible for the accuracy and academic integrity of your final work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-aias4"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 4: Full AI</div><p class="example-copy">You may use generative AI extensively in designated assessments, as permitted or directed in the assessment instructions. You are expected to direct AI purposefully, critically evaluate its outputs, and demonstrate your own critical thinking. Follow any disclosure or documentation requirements and remain responsible for the accuracy and academic integrity of the final submission.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-aias5"><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy — AIAS Level 5: AI Exploration</div><p class="example-copy">In designated assessments, you are expected to use generative AI creatively to explore novel approaches, generate new insights, or develop innovative solutions. You may experiment with AI tools, methods, or workflows. Be prepared to explain and critically evaluate how AI contributed to your process and outcomes, including its limitations, and provide any required evidence of AI use.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For Level 1, clearly state the controlled assessment conditions. For Level 2, define the boundary between AI-supported planning and the final student-produced work. For Level 3, explain how students must verify and revise AI outputs and what disclosure or documentation is required. For Levels 4 and 5, clarify the scope of AI use and how students are expected to evaluate the outputs. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, refer to Section 5.1.</div></div>
+<div class="subhead" id="en-ucl"><span class="subno">3.2</span><h3>UCL · Three Categories of GenAI Use</h3></div>
+<p class="lead">UCL’s three categories are an assessment-communication framework designed to help instructors and students share a clear understanding of the role GenAI may play in each assessment. Select the category that best fits the learning outcomes and assessment design, and add specific conditions where needed.</p>
+<div class="table-wrap fit-table fit-ucl"><table><thead><tr><th>Category</th><th>Role of AI</th><th>Selection Criteria</th></tr></thead><tbody>
+<tr><td class="td-title">CATEGORY 1<span class="subline">GenAI tools cannot be used</span></td><td>Not Used in the Assessment</td><td>When GenAI use is not appropriate or is not permitted given the purpose and format of the assessment.</td></tr>
+<tr><td class="td-title">CATEGORY 2<span class="subline">Assistive role</span></td><td>Assistive Role</td><td>When GenAI is used in a limited way to support specific processes or skills while the student retains authorship.</td></tr>
+<tr><td class="td-title">CATEGORY 3<span class="subline">Integral role</span></td><td>Integral Role</td><td>When effective, critical, and responsible use of GenAI is itself an important part of the assessment and intended learning outcomes.</td></tr>
+</tbody></table></div>
+<div class="note">The categories are a resource for designing, explaining, and communicating permitted GenAI use in assessment; they are not a formal policy. After assigning a category, instructors may set additional conditions, restrictions, or permissions, which should be communicated clearly to students. Assessment-specific instructions take precedence over general course guidance.</div>
+<div class="tabs visual-tabs cols-3" data-tabs="en-ucl"><button class="tab framework-tab tone-1 active" data-target="en-ucl-option-1" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">1</span><span class="tab-sub">No GenAI</span></button><button class="tab framework-tab tone-2" data-target="en-ucl-option-2" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">2</span><span class="tab-sub">Assistive role</span></button><button class="tab framework-tab tone-3" data-target="en-ucl-option-3" type="button"><span class="tab-kicker">CATEGORY</span><span class="tab-main">3</span><span class="tab-sub">Integral role</span></button></div><div class="panel framework-panel active" id="en-ucl-option-1"><p class="lead" style="margin-bottom:8px">Suitable for assessments where GenAI use is inappropriate for the assessment purpose or is not permitted.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 1</div><p class="example-copy">Generative AI tools may not be used in designated assessments unless explicitly stated otherwise. These assessments are designed to evaluate your own knowledge, understanding, and skills without the assistance of generative AI. You must follow any assessment-specific instructions regarding permitted support tools or reasonable adjustments.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-ucl-option-2"><p class="lead" style="margin-bottom:8px">Suitable for assessments where students retain authorship while using GenAI as a limited assistive tool.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 2</div><p class="example-copy">You may use generative AI in a limited, critical, and responsible way to support designated assessments. Appropriate uses may include idea exploration, feedback, testing, language support, or other assistive tasks specified by the instructor. Generative AI must not complete the assessment on your behalf, and you remain the author of the submitted work. Follow all assessment-specific disclosure or acknowledgement requirements.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-ucl-option-3"><p class="lead" style="margin-bottom:8px">Suitable where GenAI is an integral tool and effective, critical, and responsible use is itself being assessed.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Generative AI Use Policy - UCL Category 3</div><p class="example-copy">Generative AI is an integral part of designated assessments in this course. You are expected to use relevant AI tools effectively, critically, and responsibly to complete the task and to demonstrate informed judgment about their outputs. Assessment instructions will specify the required AI activities, evidence, and acknowledgement. Your effective and responsible use of AI may form part of the assessment criteria.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For Category 1, explain the educational reason why AI use is inappropriate. For Category 2, define the scope of permitted assistive activities. For Category 3, specify the AI-enabled work students are expected to undertake and the criteria by which that work will be assessed. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, refer to Section 5.1.</div></div>
+<div class="subhead" id="en-monash"><span class="subno">3.3</span><h3>Monash University · AI Statements</h3></div>
+<p class="lead">The Monash approach is not based on a single staged scale. Its focus is to communicate clearly where and how AI may be used in each assessment. Instructors use the official AI Statement guidance to specify permitted use, responsible-use expectations, documentation and acknowledgement requirements, and which instructions take precedence when course-wide guidance differs from an assessment-specific statement.</p>
+<div class="table-wrap fit-table fit-monash"><table><thead><tr><th>What Instructors Need to Specify</th><th>What Students Need to Know</th></tr></thead><tbody>
+<tr><td class="td-title">WHY</td><td>The educational reason for permitting or restricting AI in the assessment.</td></tr><tr><td class="td-title">WHAT</td><td>Which AI tools, activities, and parts of the task may be used.</td></tr><tr><td class="td-title">HOW</td><td>How permitted AI may be used, documented, and acknowledged.</td></tr><tr><td class="td-title">PRIORITY</td><td>Which guidance takes precedence when the general course policy differs from the assessment-specific statement.</td></tr>
+</tbody></table></div>
+<div class="tabs visual-tabs cols-3" data-tabs="en-monash"><button class="tab framework-tab tone-1 active" data-target="en-monash-option-1" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">A</span><span class="tab-sub">AI Not Permitted</span></button><button class="tab framework-tab tone-2" data-target="en-monash-option-2" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">B</span><span class="tab-sub">Permitted with Conditions</span></button><button class="tab framework-tab tone-3" data-target="en-monash-option-3" type="button"><span class="tab-kicker">EXAMPLE</span><span class="tab-main">C</span><span class="tab-sub">AI Expected / Integrated</span></button></div><div class="panel framework-panel active" id="en-monash-option-1"><p class="lead" style="margin-bottom:8px">An assessment that does not permit AI because it is intended to verify students’ independent knowledge or skills.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Not Permitted</div><p class="example-copy">Generative AI tools must not be used in this assessment. The assessment is intended to demonstrate your own knowledge, skills, and understanding without AI assistance. Unless explicitly stated otherwise, do not use generative AI to generate, revise, summarize, translate, or otherwise contribute to the assessed work.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-monash-option-2"><p class="lead" style="margin-bottom:8px">An assessment that permits AI for specified purposes and within defined limits, with documentation and acknowledgement requirements.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Permitted with Conditions</div><p class="example-copy">You may use generative AI only for the purposes identified in this assessment, such as brainstorming, feedback, language support, or other permitted tasks. You must remain the author of the submitted work, critically review AI-generated output, and document and acknowledge your AI use as instructed. Uses not explicitly permitted are not allowed.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-monash-option-3"><p class="lead" style="margin-bottom:8px">An assessment where AI use is an important part of task performance and the process and judgment involved in using AI are also assessed.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment AI Statement - AI Expected / Integrated</div><p class="example-copy">Generative AI is an expected part of this assessment. Use AI tools in accordance with the assessment instructions, critically evaluate and adapt their outputs, and clearly document and acknowledge how AI contributed to your work. The assessment may evaluate both the quality of the final outcome and your responsible use of AI.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For each assessment, clearly explain the educational reason for permitting or restricting AI and specify the tools, activities, and scope that are allowed. Where AI is permitted, state any documentation or acknowledgement requirements and clarify whether the assessment-specific statement takes precedence over the general course policy. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, refer to Section 5.1.</div></div>
+<div class="subhead" id="en-sydney"><span class="subno">3.4</span><h3>University of Sydney · Two-Lane Approach</h3></div>
+<p class="lead">The University of Sydney’s Two-Lane Approach is not simply a scale of AI permission. It is an assessment-design approach that combines assessments that independently verify learning outcomes with assessments that develop students’ ability to work with relevant tools in authentic conditions. Courses should therefore combine Secure and Open assessments based on learning objectives and assessment purpose, and clearly state permitted AI tools, scope of use, documentation, and verification requirements in the syllabus and assessment instructions.</p>
+<div class="table-wrap fit-table fit-sydney"><table><thead><tr><th>Lane</th><th>Assessment Role</th><th>How It Is Used</th><th>Role of AI</th></tr></thead><tbody>
+<tr><td class="td-title">LANE 1<br/><span style="color:#3279bd">SECURE</span></td><td>Assessment of Learning</td><td>Independently verifies student learning outcomes under supervised or controlled conditions.</td><td>The examiner determines whether AI may be used and external assistance is restricted.</td></tr>
+<tr><td class="td-title">LANE 2<br/><span style="color:#00a79d">OPEN</span></td><td>Assessment for Learning</td><td>Students complete tasks using relevant tools under authentic learning conditions.</td><td>AI-tool use may be permitted and supported where appropriate.</td></tr>
+</tbody></table></div>
+<div class="tabs visual-tabs cols-2" data-tabs="en-sydney"><button class="tab framework-tab tone-1 active" data-target="en-sydney-option-1" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">1</span><span class="tab-sub">SECURE</span></button><button class="tab framework-tab tone-3" data-target="en-sydney-option-2" type="button"><span class="tab-kicker">LANE</span><span class="tab-main">2</span><span class="tab-sub">OPEN</span></button></div><div class="panel framework-panel active" id="en-sydney-option-1"><p class="lead" style="margin-bottom:8px">Use for assessments intended to independently verify student learning outcomes.</p><div class="example-box" style="border-top-color:#3279bd"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Secure Assessment</div><p class="example-copy">This is a secure assessment. You must complete the task under the conditions specified by the instructor. The use of generative AI or other external tools is not permitted unless explicitly stated in the assessment instructions.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="panel framework-panel" id="en-sydney-option-2"><p class="lead" style="margin-bottom:8px">Use for assessments where relevant tools are part of authentic problem solving and the learning process.</p><div class="example-box"><div class="example-label">Ready-to-use syllabus language</div><div class="example-title">Assessment Statement - Open Assessment</div><p class="example-copy">This is an open assessment. You may use relevant tools, including generative AI where appropriate, to support your work in accordance with the assessment instructions. You are expected to use these tools responsibly, critically evaluate their outputs, and meet any disclosure, acknowledgement, or documentation requirements specified for the assessment.</p><div class="example-actions"><button class="copy-btn">Copy text</button></div></div></div>
+<div class="faculty-note"><div class="faculty-icon">→</div><div class="faculty-title">Instructor Check</div><div class="faculty-text">For Lane 1, decide which learning outcomes must be verified independently. For Lane 2, decide which tools may be used and supported. Different assessments within the same course may use different lanes. Where guidance on disclosure, acknowledgement, documentation, or citation is needed, refer to Section 5.1.</div></div>
+</section>
+<section class="section" id="en-policy">
+<div class="section-head"><div class="section-num">04 /</div><div><h2>Designing Course AI Policies</h2><div class="section-en">Designing Course AI Policies</div></div></div>
+<p class="lead">This guide supports instructors in specifying AI-use expectations appropriate to the characteristics of a course or assessment. To make those expectations usable in practice, it is important to clarify scope, permitted and restricted activities, disclosure or documentation requirements, student responsibility, and any exceptions. Official guidance from Stanford, Harvard, and Yale likewise supports instructors in setting expectations for their own course or assignment context and communicating them not only in the syllabus but also in assignment instructions and other points where students need to make decisions.</p>
+<div class="subhead"><span class="subno">4.1</span><h3>Elements to Consider When Designing a Course AI Policy</h3></div>
+<div class="table-wrap fit-table fit-policy-elements"><table><thead><tr><th>Element</th><th>What to Communicate</th></tr></thead><tbody>
+<tr><td class="td-title">Scope<span class="subline">Scope</span></td><td>State whether the policy applies to the entire course or only to specific assignments and activities.</td></tr>
+<tr><td class="td-title">Permitted / Restricted Activities<span class="subline">Permitted / Restricted Use</span></td><td>Specify which activities are permitted, such as idea generation, research, coding, translation, proofreading, or drafting.</td></tr>
+<tr><td class="td-title">Educational Rationale<span class="subline">Rationale</span></td><td>Explain why AI is permitted or restricted by linking the decision to learning objectives and the purpose of the task.</td></tr>
+<tr><td class="td-title">Disclosure / Documentation Requirements<span class="subline">Disclosure / Documentation</span></td><td>Explain what must be disclosed or documented when AI is used.</td></tr>
+<tr><td class="td-title">Student Responsibility<span class="subline">Student Responsibility</span></td><td>Make clear that students are responsible for the accuracy of AI outputs, the final submission, and compliance with academic integrity expectations.</td></tr>
+<tr><td class="td-title">Privacy / Data<span class="subline">Privacy / Data</span></td><td>State restrictions on entering sensitive information, personal data, or confidential materials into external AI tools.</td></tr>
+<tr><td class="td-title">Where Guidance Appears<span class="subline">Communication</span></td><td>Identify where students can check the expectations, such as the syllabus, LMS, assessment brief, or in-class explanation.</td></tr>
+<tr><td class="td-title">Special Cases / Priority<span class="subline">Exceptions / Priority</span></td><td>When an assessment-specific instruction differs from the general course policy, clearly state which expectations apply and which take precedence.</td></tr>
+</tbody></table></div>
+<div class="subhead"><span class="subno">4.2</span><h3>Where to Communicate AI Expectations</h3></div>
+<div class="table-wrap fit-table fit-policy-location"><table><thead><tr><th>Location</th><th>Role</th></tr></thead><tbody>
+<tr><td class="td-title">Syllabus</td><td>Provides current policies, assessment-specific conditions, AI statements, and other information students may need to revisit.</td></tr>
+<tr><td class="td-title">LMS</td><td>Provides current announcements, related resources, FAQs, and other guidance students may need to check during the course.</td></tr>
+<tr><td class="td-title">Assessment Brief / Assignment Instructions<span class="subline">Assessment / Assignment brief</span></td><td>States the AI-use scope, restrictions, documentation requirements, and any assessment-specific rules that differ from the general course policy.</td></tr>
+<tr><td class="td-title">In-class Guidance</td><td>Explains AI-use conditions before students begin or submit an assignment and provides an opportunity for questions.</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="en-expectations">
+<div class="section-head"><div class="section-num">05 /</div><div><h2>Clarifying AI Use Expectations</h2><div class="section-en">Clarifying AI Use Expectations</div></div></div>
+<p class="lead">After setting course- and assessment-level AI policies, instructors can clarify the disclosure, documentation, and responsible-use expectations that students are expected to follow in practice.</p>
+<div class="subhead" id="en-disclosure"><span class="subno">5.1</span><h3>AI Use Disclosure and Documentation</h3></div>
+<p class="lead">Use the framework-specific syllabus examples as the base language, and add the statements below when guidance on disclosure, explanation, documentation, or citation is needed. Not every statement needs to be required.</p>
+<div class="table-wrap disclosure-table fit-table fit-disclosure"><table><thead><tr><th>When Additional Guidance Is Needed</th><th>Copy-ready Language</th></tr></thead><tbody>
+<tr><td><span class="label">DISCLOSURE</span><b>When students need to indicate that AI was used and describe its scope.</b></td><td class="copy-cell">If you use generative AI, identify the tool used and clearly disclose the purpose and extent of its use.</td></tr>
+<tr><td><span class="label">ACKNOWLEDGEMENT</span><b>When students need to explain how AI contributed to their work.</b></td><td class="copy-cell">Briefly explain how generative AI contributed to the development of your work and how you reviewed or modified its output.</td></tr>
+<tr><td><span class="label">DOCUMENTATION</span><b>When students need to retain or submit records of their AI-use process.</b></td><td class="copy-cell">Retain relevant prompts, outputs, and revision records, and submit them if requested.</td></tr>
+<tr><td><span class="label">CITATION / REFERENCING</span><b>When students are required to cite the original sources they actually consulted.</b></td><td class="copy-cell">Cite the original sources used in your work in accordance with the required citation style. AI-generated references must be verified before use.</td></tr>
+</tbody></table></div>
+<div class="subhead" id="en-responsible"><span class="subno">5.2</span><h3>Key Principles for Responsible AI Use</h3></div>
+<p class="lead">Prudent and responsible use of generative AI involves more than using a tool that has been permitted. The official university resources reviewed in this guide emphasize critically checking AI outputs rather than accepting them at face value, protecting privacy and intellectual property, considering possible bias, and retaining human responsibility for final judgments and submitted work. The items below summarize key elements of responsible AI use drawn from the official resources reviewed for this guide.</p>
+<div class="responsible-grid">
+<article class="resp-card"><div class="resp-key">Accuracy Verification<small>Accuracy &amp; Verification</small></div><div class="resp-content"><p>Because GenAI outputs may be inaccurate or may fabricate information and sources, directly verify facts, calculations, quotations, citations, and references.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Verify the accuracy of AI-generated content, calculations, citations, and sources before use.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Academic Integrity<small>Academic Integrity</small></div><div class="resp-content"><p>Follow the AI-use conditions established for the course and assessment, and do not misrepresent AI-generated work as your own independent work.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Follow the AI-use conditions for the course and assessment, and do not present AI-generated work as your own.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Transparency<small>Transparency</small></div><div class="resp-content"><p>When AI use is permitted, disclose and document its use and process in the manner required by the course or assessment.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Disclose and document your use of AI in the manner required by the course or assessment.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Privacy and Data Protection<small>Privacy &amp; Data Protection</small></div><div class="resp-content"><p>Do not enter student information, sensitive data, confidential material, or other protected information into unauthorized external AI services.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Do not enter personal, sensitive, or confidential information into unapproved AI tools.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Intellectual Property<small>Intellectual Property</small></div><div class="resp-content"><p>Check relevant rights and restrictions before entering books, protected materials, others’ work, or non-public teaching, assessment, or research materials into AI tools, and when using AI outputs.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Respect copyright and ownership, and do not upload or reuse protected materials without permission.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Bias and Critical Judgment<small>Bias &amp; Critical Evaluation</small></div><div class="resp-content"><p>Critically review AI outputs for possible bias, omissions, and overgeneralization.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>Critically evaluate AI-generated content for bias, omissions, and unsupported generalizations.</span></div></div></article>
+<article class="resp-card"><div class="resp-key">Final Responsibility<small>Human Responsibility</small></div><div class="resp-content"><p>Even when AI is used, the user remains responsible for final judgments and for the accuracy and appropriateness of submitted work.</p><div class="syllabus"><b>SYLLABUS LANGUAGE</b><span>You remain responsible for the accuracy, appropriateness, and final judgment of all submitted work.</span></div></div></article>
+</div>
+</section>
+<section class="section" id="en-references">
+<div class="section-head"><div class="section-num">06 /</div><div><h2>References</h2><div class="section-en">References</div></div></div>
+<p class="lead">The resources below are official university and institutional pages directly consulted in preparing this guide. Because policies and guidance related to generative AI can change quickly, please confirm the latest version before applying them in practice.</p><div class="ref-stats">11 institutions/frameworks · 16 official resources</div><div class="ref-groups"><section class="ref-group"><div class="ref-group-head"><div class="ref-org">AI Assessment Scale (AIAS)</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">The AI Assessment Scale (AIAS) 2.1</div><a href="https://aiassessmentscale.com/" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Stanford University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Creating your course policy on AI - Stanford Teaching Commons</div><a href="https://teachingcommons.stanford.edu/teaching-guides/artificial-intelligence-teaching-guide/creating-your-course-policy-ai" rel="noopener" target="_blank">Official source ↗</a></div><div class="ref-resource"><div class="ref-title">Analyzing the implications of AI for your course</div><a href="https://teachingcommons.stanford.edu/teaching-guides/artificial-intelligence-teaching-guide/analyzing-implications-ai-your-course" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Harvard University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Syllabus Policies - Derek Bok Center</div><a href="https://bokcenter.harvard.edu/ai-syllabus-policies" rel="noopener" target="_blank">Official source ↗</a></div><div class="ref-resource"><div class="ref-title">AI Literacy & Ethics - Derek Bok Center</div><a href="https://bokcenter.harvard.edu/ai-literacy-and-ethics" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Yale University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Guidance for Teachers - Poorvu Center</div><a href="https://poorvucenter.yale.edu/teaching/teaching-resource-library/ai-guidance-for-teachers" rel="noopener" target="_blank">Official source ↗</a></div><div class="ref-resource"><div class="ref-title">AI Course & Assignment Design - Poorvu Center</div><a href="https://poorvucenter.yale.edu/teaching/teaching-resource-library/ai-guidance-for-teachers/ai-course-assignment-design" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">UCL</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Three Categories of GenAI Use in Assessment</div><a href="https://www.ucl.ac.uk/teaching-learning/generative-ai-hub/three-categories-genai-use-assessment" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Monash University</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">AI Statements - TeachHQ</div><a href="https://www.monash.edu/learning-teaching/TeachHQ/Teaching-practices/artificial-intelligence/AI-statements" rel="noopener" target="_blank">Official source ↗</a></div><div class="ref-resource"><div class="ref-title">Acknowledging the Use of AI</div><a href="https://www.monash.edu/student-academic-success/ai-hub/acknowledging-the-use-of-ai" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">University of Sydney</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Program Level Assessment Design and the Two-Lane Approach</div><a href="https://educational-innovation.sydney.edu.au/teaching%40sydney/program-level-assessment-two-lane/" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">University of Oxford</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Guidance on Safe and Responsible Use of GenAI</div><a href="https://www.ox.ac.uk/students/life/it/genai-tools/guidance-on-safe-and-responsible-use-of-genai" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">National University of Singapore</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Policy for Use of AI in Teaching and Learning</div><a href="https://ctlt.nus.edu.sg/wp-content/uploads/2026/04/Policy-for-Use-of-AI-in-Teaching-and-Learning.pdf" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">Nanyang Technological University</div><span class="ref-count">1</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Teaching, Learning & Assessment with GenAI</div><a href="https://www.ntu.edu.sg/education/inspire/teaching-learning-assessment-with-genai" rel="noopener" target="_blank">Official source ↗</a></div></div></section><section class="ref-group"><div class="ref-group-head"><div class="ref-org">The University of Hong Kong</div><span class="ref-count">2</span></div><div class="ref-resources"><div class="ref-resource"><div class="ref-title">Policy on Use of Generative Artificial Intelligence for Teaching and Learning</div><a href="https://tl.hku.hk/2023/10/policy-on-use-of-generative-artificial-intelligence-for-teaching-and-learning/" rel="noopener" target="_blank">Official source ↗</a></div><div class="ref-resource"><div class="ref-title">Guidance for Ethical Use of AI / Core Principles</div><a href="https://talic.hku.hk/innovation/ai-ethics/" rel="noopener" target="_blank">Official source ↗</a></div></div></section></div><div class="note"><b>About This Guide</b> This is a reference guide that integrates and compares official university resources for easier practical use. If this guide conflicts with updated or more specific institutional rules, the latest official document from the relevant university takes precedence.</div>
+
+</section>
+</main>
+</div>
+</div>
+<footer>KDI School of Public Policy and Management · Learning Innovation Division · KDIS AI GUIDE Web Edition</footer>
+<script>
+const readabilityBtn=document.getElementById('readabilityBtn');
+let currentLang='ko';
+function uiText(){return currentLang==='en'?{large:'Larger text',normal:'Default size',copied:'Copied',copy:'Copy text',prompt:'Copy the text below.'}:{large:'글자 크게',normal:'기본 크기',copied:'복사됨',copy:'문구 복사',prompt:'아래 문구를 복사하세요.'}}
+function syncHeader(){const t=uiText();if(readabilityBtn)readabilityBtn.textContent=document.body.classList.contains('large-text')?t.normal:t.large;}
+if(readabilityBtn){readabilityBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('large-text');readabilityBtn.setAttribute('aria-pressed',String(on));syncHeader();});}
+const koScreen=document.getElementById('koScreen'), enScreen=document.getElementById('enScreen');
+function setLang(lang){currentLang=lang;const en=lang==='en';koScreen.classList.toggle('hidden',en);enScreen.classList.toggle('active',en);document.documentElement.lang=en?'en':'ko';document.querySelectorAll('[data-lang]').forEach(b=>{if(b.classList.contains('lang-btn'))b.classList.toggle('active',b.dataset.lang===lang);});syncHeader();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{const box=btn.closest('.example-box');const text=box?.querySelector('.example-copy')?.innerText||btn.closest('.syllabus')?.querySelector('span')?.innerText||'';const t=uiText();try{await navigator.clipboard.writeText(text);const old=btn.textContent;btn.textContent=t.copied;setTimeout(()=>btn.textContent=old,1200)}catch(e){prompt(t.prompt,text)}}));
+document.querySelectorAll('.syllabus').forEach(box=>{if(box.querySelector('.copy-btn'))return;const b=document.createElement('button');b.className='copy-btn';const isEn=!!box.closest('#enScreen');b.textContent=isEn?'Copy text':'문구 복사';b.style.marginTop='10px';b.addEventListener('click',async()=>{const text=box.querySelector('span')?.innerText?.trim()||'';try{await navigator.clipboard.writeText(text);b.textContent=isEn?'Copied':'복사됨';setTimeout(()=>b.textContent=isEn?'Copy text':'문구 복사',1200)}catch(e){prompt(isEn?'Copy the text below.':'아래 문구를 복사하세요.',text)}});box.appendChild(b)});
+document.querySelectorAll('.copy-cell').forEach(cell=>{const b=document.createElement('button');b.className='copy-btn';const isEn=!!cell.closest('#enScreen');b.textContent=isEn?'Copy text':'문구 복사';b.style.marginTop='8px';b.addEventListener('click',async()=>{const text=cell.childNodes[0]?.textContent?.trim()||cell.innerText.replace(isEn?'Copy text':'문구 복사','').trim();try{await navigator.clipboard.writeText(text);b.textContent=isEn?'Copied':'복사됨';setTimeout(()=>b.textContent=isEn?'Copy text':'문구 복사',1200)}catch(e){prompt(isEn?'Copy the text below.':'아래 문구를 복사하세요.',text)}});cell.appendChild(document.createElement('br'));cell.appendChild(b)});
+
+document.querySelectorAll('[data-tabs]').forEach(wrap=>{wrap.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{wrap.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');const section=wrap.parentElement;section.querySelectorAll(':scope > .panel').forEach(p=>p.classList.remove('active'));const id=tab.dataset.target;const target=document.getElementById(id)||section.querySelector('#'+CSS.escape(id));if(target)target.classList.add('active')}))});
+document.querySelectorAll('.accordion .acc-head').forEach(h=>{h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded',h.parentElement.classList.contains('open')?'true':'false');const toggle=()=>{const open=h.parentElement.classList.toggle('open');h.setAttribute('aria-expanded',open?'true':'false')};h.addEventListener('click',toggle);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})});
+syncHeader();
+</script>
+
+
+
+</body>
+</html>
+<style>
+/* v8: strengthen top-level section numbering */
+.section-num{
+  font-size:27px !important;
+  line-height:1.05 !important;
+  font-weight:900 !important;
+  letter-spacing:-0.02em;
+  margin-top:2px !important;
+  min-width:58px;
+}
+@media (max-width:700px){
+  .section-num{font-size:23px !important;min-width:50px;}
+}
+</style>
+<style>
+/* v11: compact vertical rhythm for framework chooser only */
+#frameworks > .choice-row{padding:8px 6px!important;gap:20px!important;line-height:1.55!important;margin-top:0!important;margin-bottom:0!important}
+#frameworks > .choice-row .dot{margin-top:7px!important}
+#frameworks > .choice-row .choice-link{line-height:1.3!important}
+#frameworks > .minor-title + .choice-row{margin-top:4px!important}
+#frameworks > .choice-row + .choice-row{margin-top:0!important}
+@media(max-width:760px){#frameworks > .choice-row{padding:9px 4px!important;line-height:1.5!important}}
+</style>
